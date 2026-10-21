@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>udev 規則 &mdash; TKU ICLAB ROS2 API 2026.05.26 說明文件</title>
+  <title>udev 規則 &mdash; TKU ICLAB ROS2 API 2026.10.20 說明文件</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
@@ -15,7 +15,7 @@
   
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=a24187a8"></script>
+      <script src="_static/documentation_options.js?v=e1487e8d"></script>
       <script src="_static/doctools.js?v=9bcbadda"></script>
       <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
       <script src="_static/clipboard.min.js?v=a7894cd8"></script>
@@ -57,6 +57,7 @@
 <li class="toctree-l1"><a class="reference internal" href="Motion.html">馬達控制 (Motion Control)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="VisionSensors.html">視覺與感測器數據 (Vision &amp; Sensors)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="ZedCamera.html">ZED 相機功能 (ZED Camera)(大人型)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Hand.html">靈巧手 (LinkerHand O6)(大人型)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="System.html">系統進程與狀態 (System &amp; Process)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Other.html">未實驗分類(Other)</a></li>
 </ul>
@@ -122,19 +123,27 @@
 <section id="u2d2">
 <h2>U2D2（兩台皆需設定）<a class="headerlink" href="#u2d2" title="連結到這個標頭"></a></h2>
 <p>U2D2 是 Dynamixel 馬達的 USB 轉接器，兩台機器人各有 3 顆，需依序號綁定固定名稱。</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>nano<span class="w"> </span>/etc/udev/rules.d/99-u2d2.rules
-</pre></div>
-</div>
-<p>填入以下內容（序號依各台機器人實際情況填寫）：</p>
 <div class="sphinx-tabs docutils container">
-<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-0-0-0" aria-selected="true" class="sphinx-tabs-tab" id="tab-0-0-0" name="0-0" role="tab" tabindex="0">小人型 (KID)</button><button aria-controls="panel-0-0-1" aria-selected="false" class="sphinx-tabs-tab" id="tab-0-0-1" name="0-1" role="tab" tabindex="-1">大人型 (ADULT)</button></div><div aria-labelledby="tab-0-0-0" class="sphinx-tabs-panel" id="panel-0-0-0" name="0-0" role="tabpanel" tabindex="0"><div class="highlight-text notranslate"><div class="highlight"><pre><span></span>SUBSYSTEM==&quot;tty&quot;, ATTRS{serial}==&quot;FTA2U1JF&quot;, SYMLINK+=&quot;U2D2_P1&quot;, GROUP=&quot;dialout&quot;, MODE=&quot;0660&quot;, RUN+=&quot;/bin/sh -c &#39;echo 1 &gt; /sys/bus/usb-serial/devices/%k/latency_timer&#39;&quot;
-SUBSYSTEM==&quot;tty&quot;, ATTRS{serial}==&quot;FT3FSJEP&quot;, SYMLINK+=&quot;U2D2_P2&quot;, GROUP=&quot;dialout&quot;, MODE=&quot;0660&quot;, RUN+=&quot;/bin/sh -c &#39;echo 1 &gt; /sys/bus/usb-serial/devices/%k/latency_timer&#39;&quot;
-SUBSYSTEM==&quot;tty&quot;, ATTRS{serial}==&quot;FT45B9HW&quot;, SYMLINK+=&quot;U2D2_P3&quot;, GROUP=&quot;dialout&quot;, MODE=&quot;0660&quot;, RUN+=&quot;/bin/sh -c &#39;echo 1 &gt; /sys/bus/usb-serial/devices/%k/latency_timer&#39;&quot;
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-0-0-0" aria-selected="true" class="sphinx-tabs-tab" id="tab-0-0-0" name="0-0" role="tab" tabindex="0">小人型 (KID)</button><button aria-controls="panel-0-0-1" aria-selected="false" class="sphinx-tabs-tab" id="tab-0-0-1" name="0-1" role="tab" tabindex="-1">大人型 (ADULT)</button></div><div aria-labelledby="tab-0-0-0" class="sphinx-tabs-panel" id="panel-0-0-0" name="0-0" role="tabpanel" tabindex="0"><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>nano<span class="w"> </span>/etc/udev/rules.d/99-U2D2.rules
 </pre></div>
 </div>
-</div><div aria-labelledby="tab-0-0-1" class="sphinx-tabs-panel" hidden="true" id="panel-0-0-1" name="0-1" role="tabpanel" tabindex="0"><div class="highlight-text notranslate"><div class="highlight"><pre><span></span>SUBSYSTEM==&quot;tty&quot;, ATTRS{serial}==&quot;&lt;ADULT_U2D2_SERIAL_1&gt;&quot;, SYMLINK+=&quot;U2D2_P1&quot;, GROUP=&quot;dialout&quot;, MODE=&quot;0660&quot;, RUN+=&quot;/bin/sh -c &#39;echo 1 &gt; /sys/bus/usb-serial/devices/%k/latency_timer&#39;&quot;
-SUBSYSTEM==&quot;tty&quot;, ATTRS{serial}==&quot;&lt;ADULT_U2D2_SERIAL_2&gt;&quot;, SYMLINK+=&quot;U2D2_P2&quot;, GROUP=&quot;dialout&quot;, MODE=&quot;0660&quot;, RUN+=&quot;/bin/sh -c &#39;echo 1 &gt; /sys/bus/usb-serial/devices/%k/latency_timer&#39;&quot;
-SUBSYSTEM==&quot;tty&quot;, ATTRS{serial}==&quot;&lt;ADULT_U2D2_SERIAL_3&gt;&quot;, SYMLINK+=&quot;U2D2_P3&quot;, GROUP=&quot;dialout&quot;, MODE=&quot;0660&quot;, RUN+=&quot;/bin/sh -c &#39;echo 1 &gt; /sys/bus/usb-serial/devices/%k/latency_timer&#39;&quot;
+</div><div aria-labelledby="tab-0-0-1" class="sphinx-tabs-panel" hidden="true" id="panel-0-0-1" name="0-1" role="tabpanel" tabindex="0"><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>nano<span class="w"> </span>/etc/udev/rules.d/99-u2d2.rules
+</pre></div>
+</div>
+</div></div>
+<p>填入以下內容（<code class="docutils literal notranslate"><span class="pre">&lt;序號N&gt;</span></code> 換成該台機器實際的 U2D2 序號，每台都不同）：</p>
+<div class="sphinx-tabs docutils container">
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-1-1-0" aria-selected="true" class="sphinx-tabs-tab" id="tab-1-1-0" name="1-0" role="tab" tabindex="0">小人型 (KID)</button><button aria-controls="panel-1-1-1" aria-selected="false" class="sphinx-tabs-tab" id="tab-1-1-1" name="1-1" role="tab" tabindex="-1">大人型 (ADULT)</button></div><div aria-labelledby="tab-1-1-0" class="sphinx-tabs-panel" id="panel-1-1-0" name="1-0" role="tabpanel" tabindex="0"><div class="highlight-text notranslate"><div class="highlight"><pre><span></span># U2D2 Port 1
+ACTION==&quot;add&quot;, SUBSYSTEM==&quot;tty&quot;, ATTRS{idVendor}==&quot;0403&quot;, ATTRS{idProduct}==&quot;6014&quot;, ATTRS{serial}==&quot;&lt;序號1&gt;&quot;, RUN+=&quot;/bin/sh -c &#39;echo 1 &gt; /sys/class/tty/%k/device/latency_timer&#39;&quot;, SYMLINK+=&quot;U2D2_P1&quot;, MODE=&quot;0666&quot;
+# U2D2 Port 2
+ACTION==&quot;add&quot;, SUBSYSTEM==&quot;tty&quot;, ATTRS{idVendor}==&quot;0403&quot;, ATTRS{idProduct}==&quot;6014&quot;, ATTRS{serial}==&quot;&lt;序號2&gt;&quot;, RUN+=&quot;/bin/sh -c &#39;echo 1 &gt; /sys/class/tty/%k/device/latency_timer&#39;&quot;, SYMLINK+=&quot;U2D2_P2&quot;, MODE=&quot;0666&quot;
+# U2D2 Port 3
+ACTION==&quot;add&quot;, SUBSYSTEM==&quot;tty&quot;, ATTRS{idVendor}==&quot;0403&quot;, ATTRS{idProduct}==&quot;6014&quot;, ATTRS{serial}==&quot;&lt;序號3&gt;&quot;, RUN+=&quot;/bin/sh -c &#39;echo 1 &gt; /sys/class/tty/%k/device/latency_timer&#39;&quot;, SYMLINK+=&quot;U2D2_P3&quot;, MODE=&quot;0666&quot;
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-1-1-1" class="sphinx-tabs-panel" hidden="true" id="panel-1-1-1" name="1-1" role="tabpanel" tabindex="0"><div class="highlight-text notranslate"><div class="highlight"><pre><span></span>SUBSYSTEM==&quot;tty&quot;, ATTRS{idVendor}==&quot;0403&quot;, ATTRS{idProduct}==&quot;6014&quot;, ATTRS{serial}==&quot;&lt;序號1&gt;&quot;, SYMLINK+=&quot;U2D2_P1&quot;, MODE=&quot;0666&quot;, GROUP=&quot;dialout&quot;, ENV{ID_MM_DEVICE_IGNORE}=&quot;1&quot;, ATTR{device/latency_timer}=&quot;1&quot;
+SUBSYSTEM==&quot;tty&quot;, ATTRS{idVendor}==&quot;0403&quot;, ATTRS{idProduct}==&quot;6014&quot;, ATTRS{serial}==&quot;&lt;序號2&gt;&quot;, SYMLINK+=&quot;U2D2_P2&quot;, MODE=&quot;0666&quot;, GROUP=&quot;dialout&quot;, ENV{ID_MM_DEVICE_IGNORE}=&quot;1&quot;, ATTR{device/latency_timer}=&quot;1&quot;
+SUBSYSTEM==&quot;tty&quot;, ATTRS{idVendor}==&quot;0403&quot;, ATTRS{idProduct}==&quot;6014&quot;, ATTRS{serial}==&quot;&lt;序號3&gt;&quot;, SYMLINK+=&quot;U2D2_P3&quot;, MODE=&quot;0666&quot;, GROUP=&quot;dialout&quot;, ENV{ID_MM_DEVICE_IGNORE}=&quot;1&quot;, ATTR{device/latency_timer}=&quot;1&quot;
 </pre></div>
 </div>
 </div></div>

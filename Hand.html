@@ -1,0 +1,775 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-TW" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>靈巧手 (LinkerHand O6)(大人型) &mdash; TKU ICLAB ROS2 API 2026.10.20 說明文件</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=e1487e8d"></script>
+      <script src="_static/doctools.js?v=9bcbadda"></script>
+      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="_static/copybutton.js?v=f281be69"></script>
+      <script src="_static/translations.js?v=cbf116e0"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="搜尋" href="search.html" />
+    <link rel="next" title="系統進程與狀態 (System &amp; Process)" href="System.html" />
+    <link rel="prev" title="ZED 相機功能 (ZED Camera)(大人型)" href="ZedCamera.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            TKU ICLAB ROS2 API
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">API 分類目錄:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="Command.html">Terminal 指令</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ros2.html">ROS2 內建輔助功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="States.html">變數與狀態 (Variables &amp; States)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Walking.html">步態控制 (Walking Control)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Motion.html">馬達控制 (Motion Control)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="VisionSensors.html">視覺與感測器數據 (Vision &amp; Sensors)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ZedCamera.html">ZED 相機功能 (ZED Camera)(大人型)</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">靈巧手 (LinkerHand O6)(大人型)</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#id1">數值與座標</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id2">位置控制</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#API_adult.API.setHand"><code class="docutils literal notranslate"><span class="pre">API.setHand()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#API_adult.API.sendHandMotor"><code class="docutils literal notranslate"><span class="pre">API.sendHandMotor()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#id3">速度與扭矩</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#API_adult.API.setHandSpeed"><code class="docutils literal notranslate"><span class="pre">API.setHandSpeed()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#API_adult.API.setHandTorque"><code class="docutils literal notranslate"><span class="pre">API.setHandTorque()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#id4">預設動作</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#API_adult.API.handPreset"><code class="docutils literal notranslate"><span class="pre">API.handPreset()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#id5">夾持</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#API_adult.API.handGrip"><code class="docutils literal notranslate"><span class="pre">API.handGrip()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#id6">觸覺壓力</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#API_adult.API.handTouch"><code class="docutils literal notranslate"><span class="pre">API.handTouch()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#id7">動作序列</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#API_adult.API.sendHandSector"><code class="docutils literal notranslate"><span class="pre">API.sendHandSector()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#API_adult.API.handPlay"><code class="docutils literal notranslate"><span class="pre">API.handPlay()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#API_adult.API.handPlayStop"><code class="docutils literal notranslate"><span class="pre">API.handPlayStop()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#id8">停止</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#API_adult.API.handStop"><code class="docutils literal notranslate"><span class="pre">API.handStop()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#id9">狀態</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#API_adult.API.hand_online"><code class="docutils literal notranslate"><span class="pre">API.hand_online</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#API_adult.API.hand_position"><code class="docutils literal notranslate"><span class="pre">API.hand_position</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#API_adult.API.hand_target"><code class="docutils literal notranslate"><span class="pre">API.hand_target</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#API_adult.API.hand_temperature"><code class="docutils literal notranslate"><span class="pre">API.hand_temperature</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#API_adult.API.hand_mass"><code class="docutils literal notranslate"><span class="pre">API.hand_mass</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#API_adult.API.hand_touch_hold"><code class="docutils literal notranslate"><span class="pre">API.hand_touch_hold</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#API_adult.API.hand_grip_active"><code class="docutils literal notranslate"><span class="pre">API.hand_grip_active</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#API_adult.API.hand_grip_reason"><code class="docutils literal notranslate"><span class="pre">API.hand_grip_reason</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#API_adult.API.hand_play_active"><code class="docutils literal notranslate"><span class="pre">API.hand_play_active</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#API_adult.API.hand_mode"><code class="docutils literal notranslate"><span class="pre">API.hand_mode</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#API_adult.API.hand_strategy"><code class="docutils literal notranslate"><span class="pre">API.hand_strategy</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#API_adult.API.hand_presets"><code class="docutils literal notranslate"><span class="pre">API.hand_presets</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="System.html">系統進程與狀態 (System &amp; Process)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Other.html">未實驗分類(Other)</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">操作介面:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="WebInterfaces.html">網頁操作介面教學</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">系統架構:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="SystemArchitecture.html">系統架構總覽</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Packages.html">各 Package 詳細說明</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Development.html">新策略開發</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Development.html#id3">網頁操作介面</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Development.html#id4">設定檔位置</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">安裝與設定:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ros2_install.html">ROS2 安裝（Humble）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="package_install.html">套件安裝</a></li>
+<li class="toctree-l1"><a class="reference internal" href="udev_setup.html">udev 規則</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bashrc_setup.html">~/.bashrc 設定</a></li>
+<li class="toctree-l1"><a class="reference internal" href="github_setup.html">GitHub 設定</a></li>
+<li class="toctree-l1"><a class="reference internal" href="wifi_setup.html">WiFi 管理</a></li>
+<li class="toctree-l1"><a class="reference internal" href="hotspot_setup.html">熱點設定</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sphinx_setup.html">Sphinx 文件建置</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">版本資訊:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="Version.html">版本</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">TKU ICLAB ROS2 API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">靈巧手 (LinkerHand O6)(大人型)</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/Hand.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="linkerhand-o6">
+<h1>靈巧手 (LinkerHand O6)(大人型)<a class="headerlink" href="#linkerhand-o6" title="連結到這個標頭"></a></h1>
+<div class="admonition note">
+<p class="admonition-title">備註</p>
+<p>本章節功能為 <strong>大人型專用</strong>。小人型機器人未配備靈巧手，以下 API 不存在。</p>
+</div>
+<p>兩隻 LinkerHand O6，每隻六個關節，透過 CAN 與 <code class="docutils literal notranslate"><span class="pre">handpackage</span></code> 節點溝通。
+策略這邊看到的都是包裝好的函式，不用自己發 topic。</p>
+<section id="id1">
+<h2>數值與座標<a class="headerlink" href="#id1" title="連結到這個標頭"></a></h2>
+<div class="admonition important">
+<p class="admonition-title">重要</p>
+<p><strong>關節順序</strong>（六軸，所有函式都一致）：</p>
+<ol class="arabic simple">
+<li><p>拇指彎曲</p></li>
+<li><p>拇指橫擺</p></li>
+<li><p>食指</p></li>
+<li><p>中指</p></li>
+<li><p>無名指</p></li>
+<li><p>小指</p></li>
+</ol>
+<p><strong>位置 0~255</strong>：0 為收到底（握），255 為張到底（開）。
+填 <strong>-1</strong> 代表「這一軸維持不動」。</p>
+<p><strong>速度 10~255</strong>：越大越快。填 <strong>0</strong> 代表「這一軸沿用目前的速度」。
+不要填 1~9 —— 底層 SDK 只要收到一個超出 10~255 的值，<strong>會把整包速度丟掉</strong>。</p>
+</div>
+<p>左右手共用同一組數值，不需要做鏡像轉換（<code class="docutils literal notranslate"><span class="pre">side</span></code> 填 <code class="docutils literal notranslate"><span class="pre">'both'</span></code> 時兩手下一樣的值）。</p>
+<p>所有函式的 <code class="docutils literal notranslate"><span class="pre">side</span></code> 參數都接受 <code class="docutils literal notranslate"><span class="pre">'left'</span></code> / <code class="docutils literal notranslate"><span class="pre">'right'</span></code> / <code class="docutils literal notranslate"><span class="pre">'both'</span></code>，
+填其他值會丟 <code class="docutils literal notranslate"><span class="pre">ValueError</span></code>。</p>
+<div class="admonition warning">
+<p class="admonition-title">警告</p>
+<p><strong>這一章的函式都不會等動作完成。</strong></p>
+<p>手抓到東西時實際位置**永遠到不了目標**（被物體擋住），所以沒有辦法用
+「位置是否收斂」來判斷完成，也就沒有提供阻塞式的 wait 函式。
+唯一可靠的完成訊號是夾持的 <a class="reference internal" href="#API_adult.API.hand_grip_active" title="API_adult.API.hand_grip_active"><code class="xref py py-attr docutils literal notranslate"><span class="pre">API.hand_grip_active</span></code></a>，見下方「夾持」一節。</p>
+</div>
+</section>
+<section id="id2">
+<h2>位置控制<a class="headerlink" href="#id2" title="連結到這個標頭"></a></h2>
+<dl class="py method">
+<dt class="sig sig-object py" id="API_adult.API.setHand">
+<span class="sig-prename descclassname"><span class="pre">API.</span></span><span class="sig-name descname"><span class="pre">setHand</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">side</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">positions</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">speed</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#API_adult.API.setHand" title="連結到這個定義"></a></dt>
+<dd><p>一次設定一隻手（或兩隻手）的六個關節位置。</p>
+<dl class="field-list simple">
+<dt class="field-odd">參數<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>side</strong> (<em>str</em>) -- <cite>'left'</cite> / <cite>'right'</cite> / <cite>'both'</cite>。</p></li>
+<li><p><strong>positions</strong> (<em>List</em><em>[</em><em>int</em><em>]</em>) -- 六個關節的絕對位置，0~255。
+* 0 代表收到底、255 代表張到底
+* 填 <strong>-1</strong> 代表這一軸維持不動</p></li>
+<li><p><strong>speed</strong> (<em>List</em><em>[</em><em>int</em><em>]</em><em>, </em><em>optional</em>) -- 六個關節的速度，10~255。
+不給就沿用這隻手目前的速度設定。</p></li>
+</ul>
+</dd>
+<dt class="field-even">回傳<span class="colon">:</span></dt>
+<dd class="field-even"><p>None</p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">備註</p>
+<ul class="simple">
+<li><p><strong>速度會先套用再送位置</strong>，所以同一次呼叫給的速度對這一次就生效。</p></li>
+<li><p>速度不要填 0 —— 節點把 0 解讀成「不改速度」，而 SDK 只要收到
+一個超出 10~255 的值就會把整包速度丟掉。</p></li>
+<li><p>這個函式不會等動作完成。手抓到東西時位置永遠到不了目標，
+所以沒有提供「等到位」的版本。</p></li>
+</ul>
+</div>
+<p class="rubric">範例</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="c1"># 左手握拳，放慢一點</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">api</span><span class="o">.</span><span class="n">setHand</span><span class="p">(</span><span class="s1">&#39;left&#39;</span><span class="p">,</span> <span class="p">[</span><span class="mi">102</span><span class="p">,</span> <span class="mi">18</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">],</span> <span class="p">[</span><span class="mi">100</span><span class="p">,</span> <span class="mi">200</span><span class="p">,</span> <span class="mi">200</span><span class="p">,</span> <span class="mi">200</span><span class="p">,</span> <span class="mi">200</span><span class="p">,</span> <span class="mi">200</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="c1"># 兩手張開</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">api</span><span class="o">.</span><span class="n">setHand</span><span class="p">(</span><span class="s1">&#39;both&#39;</span><span class="p">,</span> <span class="p">[</span><span class="mi">250</span><span class="p">]</span> <span class="o">*</span> <span class="mi">6</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="API_adult.API.sendHandMotor">
+<span class="sig-prename descclassname"><span class="pre">API.</span></span><span class="sig-name descname"><span class="pre">sendHandMotor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">side</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">joint</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">position</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">speed</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#API_adult.API.sendHandMotor" title="連結到這個定義"></a></dt>
+<dd><p>只動一隻手的其中一個關節，其餘五軸維持不動。</p>
+<dl class="field-list simple">
+<dt class="field-odd">參數<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>side</strong> (<em>str</em>) -- <cite>'left'</cite> / <cite>'right'</cite> / <cite>'both'</cite>。</p></li>
+<li><p><strong>joint</strong> (<em>int</em>) -- 關節編號 1~6。
+* 1 拇指彎曲、2 拇指橫擺、3 食指、4 中指、5 無名指、6 小指</p></li>
+<li><p><strong>position</strong> (<em>int</em>) -- 絕對位置 0~255。</p></li>
+<li><p><strong>speed</strong> (<em>int</em><em>, </em><em>optional</em>) -- 這一軸的速度 10~255，不給就沿用目前設定。</p></li>
+</ul>
+</dd>
+<dt class="field-even">回傳<span class="colon">:</span></dt>
+<dd class="field-even"><p>None</p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">備註</p>
+<ul class="simple">
+<li><p>作法是把其他五軸填 <strong>-1</strong>（不動），所以不會動到別的手指。</p></li>
+<li><p>與全身的 <cite>SingleAbsolutePosition</cite> 對應，但手是 0~255 不是馬達刻度。</p></li>
+</ul>
+</div>
+<p class="rubric">範例</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="c1"># 只把右手食指收起來</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">api</span><span class="o">.</span><span class="n">sendHandMotor</span><span class="p">(</span><span class="s1">&#39;right&#39;</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</section>
+<section id="id3">
+<h2>速度與扭矩<a class="headerlink" href="#id3" title="連結到這個標頭"></a></h2>
+<p>速度影響「之後的位置指令」，呼叫當下手不會動。
+扭矩是硬體層的上限，與夾持的壓力門檻（軟體層）互相獨立 ——
+要夾易碎的東西建議兩層一起用。</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="API_adult.API.setHandSpeed">
+<span class="sig-prename descclassname"><span class="pre">API.</span></span><span class="sig-name descname"><span class="pre">setHandSpeed</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">side</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">speeds</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#API_adult.API.setHandSpeed" title="連結到這個定義"></a></dt>
+<dd><p>只改速度，不動位置。</p>
+<dl class="field-list simple">
+<dt class="field-odd">參數<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>side</strong> (<em>str</em>) -- <cite>'left'</cite> / <cite>'right'</cite> / <cite>'both'</cite>。</p></li>
+<li><p><strong>speeds</strong> (<em>List</em><em>[</em><em>int</em><em>]</em>) -- 六個關節的速度，10~255。填 <strong>0</strong> 代表那一軸沿用舊值。</p></li>
+</ul>
+</dd>
+<dt class="field-even">回傳<span class="colon">:</span></dt>
+<dd class="field-even"><p>None</p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">備註</p>
+<ul class="simple">
+<li><p>速度是「之後的位置指令」才會用到，呼叫當下手不會動。</p></li>
+</ul>
+</div>
+<p class="rubric">範例</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">api</span><span class="o">.</span><span class="n">setHandSpeed</span><span class="p">(</span><span class="s1">&#39;both&#39;</span><span class="p">,</span> <span class="p">[</span><span class="mi">80</span><span class="p">]</span> <span class="o">*</span> <span class="mi">6</span><span class="p">)</span>     <span class="c1"># 兩手都放慢</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="API_adult.API.setHandTorque">
+<span class="sig-prename descclassname"><span class="pre">API.</span></span><span class="sig-name descname"><span class="pre">setHandTorque</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">side</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">limits</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#API_adult.API.setHandTorque" title="連結到這個定義"></a></dt>
+<dd><p>設定六個關節的扭矩上限（硬保護）。</p>
+<dl class="field-list simple">
+<dt class="field-odd">參數<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>side</strong> (<em>str</em>) -- <cite>'left'</cite> / <cite>'right'</cite> / <cite>'both'</cite>。</p></li>
+<li><p><strong>limits</strong> (<em>List</em><em>[</em><em>int</em><em>]</em>) -- 六個關節的扭矩上限，0~255。</p></li>
+</ul>
+</dd>
+<dt class="field-even">回傳<span class="colon">:</span></dt>
+<dd class="field-even"><p>None</p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">備註</p>
+<ul class="simple">
+<li><p>這是**硬體層**的保護，與 <cite>handGrip</cite> 的壓力門檻（軟體層）互相獨立。
+要夾易碎的東西建議兩層一起用：扭矩上限調低 + 壓力門檻調低。</p></li>
+</ul>
+</div>
+<p class="rubric">範例</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">api</span><span class="o">.</span><span class="n">setHandTorque</span><span class="p">(</span><span class="s1">&#39;left&#39;</span><span class="p">,</span> <span class="p">[</span><span class="mi">120</span><span class="p">]</span> <span class="o">*</span> <span class="mi">6</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</section>
+<section id="id4">
+<h2>預設動作<a class="headerlink" href="#id4" title="連結到這個標頭"></a></h2>
+<p>手勢的位置與速度定義在 <code class="docutils literal notranslate"><span class="pre">hurocup_interface/js/hand_presets.js</span></code>，
+<strong>與網頁共用同一份</strong> —— 在 HandControl 網頁上調好的手勢，策略這邊直接就能用。</p>
+<p>目前可用的名稱見 <a class="reference internal" href="#API_adult.API.hand_presets" title="API_adult.API.hand_presets"><code class="xref py py-attr docutils literal notranslate"><span class="pre">API.hand_presets</span></code></a>，有「張開」「握拳」「OK」「點贊」
+「一」~「九」「中指」「蜘蛛人」「搖滾」等。</p>
+<div class="admonition note">
+<p class="admonition-title">備註</p>
+<p>那份定義是在 API 節點**啟動時讀一次**。改完數值要重跑策略才會生效
+（網頁那邊重新載入就好）。</p>
+</div>
+<dl class="py method">
+<dt class="sig sig-object py" id="API_adult.API.handPreset">
+<span class="sig-prename descclassname"><span class="pre">API.</span></span><span class="sig-name descname"><span class="pre">handPreset</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">side</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'both'</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#API_adult.API.handPreset" title="連結到這個定義"></a></dt>
+<dd><p>執行一個預設手勢。</p>
+<dl class="field-list simple">
+<dt class="field-odd">參數<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>name</strong> (<em>str</em>) -- 手勢名稱，例如 <cite>'張開'</cite>、<cite>'握拳'</cite>、<cite>'OK'</cite>、<cite>'一'`~</cite>'九'<cite>。
+可用的名稱見 `api.hand_presets.keys()</cite>。</p></li>
+<li><p><strong>side</strong> (<em>str</em>) -- <cite>'left'</cite> / <cite>'right'</cite> / <cite>'both'</cite>，預設兩手一起。</p></li>
+</ul>
+</dd>
+<dt class="field-even">回傳<span class="colon">:</span></dt>
+<dd class="field-even"><p>None</p>
+</dd>
+<dt class="field-odd">引發<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>KeyError</strong> -- 沒有這個手勢名稱。</p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">備註</p>
+<ul class="simple">
+<li><p>位置與速度定義在 <cite>hurocup_interface/js/hand_presets.json</cite>，
+<strong>與網頁共用同一份</strong>。在網頁上調好的手勢策略這邊直接就能用。</p></li>
+<li><p>那份 JSON 是在 API 節點啟動時讀的，改完要重跑策略才會生效。</p></li>
+</ul>
+</div>
+<p class="rubric">範例</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">api</span><span class="o">.</span><span class="n">handPreset</span><span class="p">(</span><span class="s1">&#39;握拳&#39;</span><span class="p">,</span> <span class="s1">&#39;left&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">api</span><span class="o">.</span><span class="n">handPreset</span><span class="p">(</span><span class="s1">&#39;張開&#39;</span><span class="p">)</span>          <span class="c1"># 兩手</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</section>
+<section id="id5">
+<h2>夾持<a class="headerlink" href="#id5" title="連結到這個標頭"></a></h2>
+<p>手會慢慢往閉合方向走，觸覺壓力到門檻就停住。這是手部動作裡
+<strong>唯一真正閉迴路</strong>的功能。</p>
+<p>壓力門檻的參考值（每根手指 10x4=40 格矩陣的總和，範圍 0~10200，不是公克）。
+實測空載為 0，所以讀到數字就代表真的碰到東西了：</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 24.0%" />
+<col style="width: 76.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>門檻</p></th>
+<th class="head"><p>大約的力道</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">50</span></code> ~ <code class="docutils literal notranslate"><span class="pre">150</span></code></p></td>
+<td><p>輕觸，剛碰到就停</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">200</span></code> ~ <code class="docutils literal notranslate"><span class="pre">400</span></code></p></td>
+<td><p>輕握（一般抓取建議從這裡開始試）</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">600</span></code> ~ <code class="docutils literal notranslate"><span class="pre">1000</span></code></p></td>
+<td><p>紮實，拿得穩但會把軟的東西壓變形</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">2000</span></code> 以上</p></td>
+<td><p>夾死</p></td>
+</tr>
+</tbody>
+</table>
+<p>不確定要填多少時，開 HandTouch 網頁用手捏那根手指到想要的力道，看讀數是多少。</p>
+<p><strong>要等夾持結束就輪詢</strong> <a class="reference internal" href="#API_adult.API.hand_grip_active" title="API_adult.API.hand_grip_active"><code class="xref py py-attr docutils literal notranslate"><span class="pre">API.hand_grip_active</span></code></a>：</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">api</span><span class="o">.</span><span class="n">handGrip</span><span class="p">(</span><span class="s1">&#39;left&#39;</span><span class="p">,</span> <span class="n">threshold</span><span class="o">=</span><span class="mi">250</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span>
+<span class="k">while</span> <span class="n">api</span><span class="o">.</span><span class="n">hand_grip_active</span><span class="p">:</span>
+    <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mf">0.05</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">api</span><span class="o">.</span><span class="n">hand_grip_reason</span><span class="p">)</span>   <span class="c1"># 壓力到門檻（thumb, index）/ 閉合到目標位置 / 逾時</span>
+</pre></div>
+</div>
+<dl class="py method">
+<dt class="sig sig-object py" id="API_adult.API.handGrip">
+<span class="sig-prename descclassname"><span class="pre">API.</span></span><span class="sig-name descname"><span class="pre">handGrip</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">side</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">threshold</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mode</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'each'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">target</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timeout</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">10.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">step</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">4</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">release_margin</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">80</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#API_adult.API.handGrip" title="連結到這個定義"></a></dt>
+<dd><p>夾持到指定的觸覺壓力為止。</p>
+<p>手會慢慢往閉合方向走，壓力到門檻就停住。這是**唯一真正閉迴路**的手部
+動作，所以 <cite>api.hand_grip_active</cite> 轉 False 是可靠的「做完了」訊號。</p>
+<dl class="field-list simple">
+<dt class="field-odd">參數<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>side</strong> (<em>str</em>) -- <cite>'left'</cite> / <cite>'right'</cite> / <cite>'both'</cite>。兩手各夾各的，互不影響。</p></li>
+<li><p><strong>threshold</strong> (<em>int</em>) -- <p>壓力門檻 1~10200（五指矩陣 40 格的總和，不是公克）。
+實測空載是 0，所以讀到數字就是真的碰到了：</p>
+<ul>
+<li><p>50~150 輕觸</p></li>
+<li><p>200~400 輕握</p></li>
+<li><p>600~1000 紮實</p></li>
+<li><p>2000 以上 夾死</p></li>
+</ul>
+</p></li>
+<li><p><strong>mode</strong> (<em>str</em>) -- <p>停止條件。</p>
+<ul>
+<li><p><cite>'each'</cite> 每根手指各自到門檻各自停（拇指兩軸一起）</p></li>
+<li><p><cite>'any'</cite> 任一指到就整隻手停</p></li>
+<li><p><cite>'anyhand'</cite> 任一手到就兩手一起停</p></li>
+<li><p><cite>'hold'</cite> 到門檻後持續維持（會一直微調到逾時）</p></li>
+</ul>
+</p></li>
+<li><p><strong>target</strong> (<em>List</em><em>[</em><em>int</em><em>]</em><em>, </em><em>optional</em>) -- 六軸的閉合目標位置，預設全 0（握到底）。
+夾到東西就會提前停，所以這只是「最多收到哪裡」。</p></li>
+<li><p><strong>timeout</strong> (<em>float</em>) -- 逾時秒數。夾不到東西就到這個時間為止。</p></li>
+<li><p><strong>step</strong> (<em>int</em>) -- 每個控制週期（1/30 秒）往內收幾刻度，3~60。
+越小越輕柔但越慢，4 大約是 120 刻度/秒。</p></li>
+<li><p><strong>release_margin</strong> (<em>int</em>) -- 只有 <cite>'hold'</cite> 模式用得到。壓力掉到
+「門檻 − 此值」以下才會再夾緊，用來防止在門檻附近抖動。</p></li>
+</ul>
+</dd>
+<dt class="field-even">回傳<span class="colon">:</span></dt>
+<dd class="field-even"><p>None</p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">備註</p>
+<ul>
+<li><p><strong>不會阻塞</strong>。要等就自己輪詢，夾持結束的理由在 <cite>hand_grip_reason</cite>：</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">api</span><span class="o">.</span><span class="n">handGrip</span><span class="p">(</span><span class="s1">&#39;left&#39;</span><span class="p">,</span> <span class="mi">250</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">while</span> <span class="n">api</span><span class="o">.</span><span class="n">hand_grip_active</span><span class="p">:</span>
+<span class="gp">... </span>    <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mf">0.05</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">api</span><span class="o">.</span><span class="n">hand_grip_reason</span><span class="p">)</span>    <span class="c1"># 壓力到門檻（thumb, index）/ 逾時 / ...</span>
+</pre></div>
+</div>
+</li>
+<li><p>手離線或沒有壓力感測器時節點會拒絕啟動，<cite>hand_grip_active</cite> 不會變 True。</p></li>
+<li><p>夾持期間節點會自動訂閱壓感，結束後退訂（除非你開了 <cite>handTouch</cite>）。</p></li>
+</ul>
+</div>
+<p class="rubric">範例</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="c1"># 左手輕輕抓住，最多 5 秒</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">api</span><span class="o">.</span><span class="n">handGrip</span><span class="p">(</span><span class="s1">&#39;left&#39;</span><span class="p">,</span> <span class="n">threshold</span><span class="o">=</span><span class="mi">250</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s1">&#39;each&#39;</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</section>
+<section id="id6">
+<h2>觸覺壓力<a class="headerlink" href="#id6" title="連結到這個標頭"></a></h2>
+<dl class="py method">
+<dt class="sig sig-object py" id="API_adult.API.handTouch">
+<span class="sig-prename descclassname"><span class="pre">API.</span></span><span class="sig-name descname"><span class="pre">handTouch</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">on</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#API_adult.API.handTouch" title="連結到這個定義"></a></dt>
+<dd><p>開 / 關觸覺壓力的常駐讀取。</p>
+<p>平常 <cite>api.hand_mass</cite> 只有在夾持期間才有值 —— 訂閱壓感會讓手的控制迴路
+變鈍，所以節點用完就退訂。想在沒夾持的時候也讀壓力就先開這個。</p>
+<dl class="field-list simple">
+<dt class="field-odd">參數<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>on</strong> (<em>bool</em>) -- True 開、False 關。</p>
+</dd>
+<dt class="field-even">回傳<span class="colon">:</span></dt>
+<dd class="field-even"><p>None</p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">備註</p>
+<ul class="simple">
+<li><p>開著的時候夾持結束也不會被退訂。</p></li>
+<li><p><cite>api.hand_touch_hold</cite> 可以確認目前是不是開著。</p></li>
+</ul>
+</div>
+<p class="rubric">範例</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">api</span><span class="o">.</span><span class="n">handTouch</span><span class="p">(</span><span class="kc">True</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mf">0.5</span><span class="p">)</span>                       <span class="c1"># 等第一筆資料進來</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">api</span><span class="o">.</span><span class="n">hand_mass</span><span class="p">[</span><span class="s1">&#39;left&#39;</span><span class="p">])</span>          <span class="c1"># [thumb, index, middle, ring, little]</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</section>
+<section id="id7">
+<h2>動作序列<a class="headerlink" href="#id7" title="連結到這個標頭"></a></h2>
+<p>手部的 sector 與 MotionList 用 HandMotion 網頁編輯，
+<strong>編號空間與全身的動作完全獨立</strong>（手的 5 號跟身體的 5 號沒有關係）。</p>
+<p>左右手是各自獨立的時間軸，可以同時播不同的序列。</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="API_adult.API.sendHandSector">
+<span class="sig-prename descclassname"><span class="pre">API.</span></span><span class="sig-name descname"><span class="pre">sendHandSector</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sector</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#API_adult.API.sendHandSector" title="連結到這個定義"></a></dt>
+<dd><p>執行一個手部動作磁區（Sector）。</p>
+<p>與全身的 <cite>sendBodySector</cite> 對應，但走的是 <cite>/hand/Sector</cite>，
+<strong>編號空間與身體完全獨立</strong>。</p>
+<dl class="field-list simple">
+<dt class="field-odd">參數<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>sector</strong> (<em>int</em>) -- 手部動作編號。要先用 HandMotion 網頁的 Send 存進節點。</p>
+</dd>
+<dt class="field-even">回傳<span class="colon">:</span></dt>
+<dd class="field-even"><p>None</p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">備註</p>
+<ul class="simple">
+<li><p>不會等動作完成。</p></li>
+<li><p>如果那個 sector 帶了停止條件（夾持步驟），執行後
+<cite>hand_grip_active</cite> 會變 True，可以輪詢它等夾持結束。</p></li>
+</ul>
+</div>
+<p class="rubric">範例</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">api</span><span class="o">.</span><span class="n">sendHandSector</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="API_adult.API.handPlay">
+<span class="sig-prename descclassname"><span class="pre">API.</span></span><span class="sig-name descname"><span class="pre">handPlay</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">left</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">right</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">loop</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#API_adult.API.handPlay" title="連結到這個定義"></a></dt>
+<dd><p>播放手部動作序列（MotionList）。</p>
+<dl class="field-list simple">
+<dt class="field-odd">參數<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>left</strong> (<em>int</em><em>, </em><em>optional</em>) -- 左手要播的序列 ID，不給就左手不動。</p></li>
+<li><p><strong>right</strong> (<em>int</em><em>, </em><em>optional</em>) -- 右手要播的序列 ID，不給就右手不動。</p></li>
+<li><p><strong>loop</strong> (<em>int</em>) -- 重複次數，0 代表無限循環。</p></li>
+</ul>
+</dd>
+<dt class="field-even">回傳<span class="colon">:</span></dt>
+<dd class="field-even"><p>None</p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">備註</p>
+<ul class="simple">
+<li><p>左右手是**各自獨立的時間軸**，可以同時播不同的序列。</p></li>
+<li><p>不會阻塞。要等就輪詢 <cite>api.hand_play_active</cite>。</p></li>
+</ul>
+</div>
+<p class="rubric">範例</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">api</span><span class="o">.</span><span class="n">handPlay</span><span class="p">(</span><span class="n">left</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">loop</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">while</span> <span class="n">api</span><span class="o">.</span><span class="n">hand_play_active</span><span class="p">:</span>
+<span class="gp">... </span>    <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mf">0.05</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="API_adult.API.handPlayStop">
+<span class="sig-prename descclassname"><span class="pre">API.</span></span><span class="sig-name descname"><span class="pre">handPlayStop</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#API_adult.API.handPlayStop" title="連結到這個定義"></a></dt>
+<dd><p>停止手部動作序列的播放。</p>
+<dl class="field-list simple">
+<dt class="field-odd">回傳<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None</p>
+</dd>
+</dl>
+<p class="rubric">範例</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">api</span><span class="o">.</span><span class="n">handPlayStop</span><span class="p">()</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</section>
+<section id="id8">
+<h2>停止<a class="headerlink" href="#id8" title="連結到這個標頭"></a></h2>
+<dl class="py method">
+<dt class="sig sig-object py" id="API_adult.API.handStop">
+<span class="sig-prename descclassname"><span class="pre">API.</span></span><span class="sig-name descname"><span class="pre">handStop</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#API_adult.API.handStop" title="連結到這個定義"></a></dt>
+<dd><p>停下手上正在做的事。</p>
+<p>停掉夾持與動作序列播放，回到手動模式。手**保持在最後下達的位置**，
+不會彈回去，也不需要解除。</p>
+<dl class="field-list simple">
+<dt class="field-odd">回傳<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None</p>
+</dd>
+</dl>
+<p class="rubric">範例</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">api</span><span class="o">.</span><span class="n">handStop</span><span class="p">()</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</section>
+<section id="id9">
+<h2>狀態<a class="headerlink" href="#id9" title="連結到這個標頭"></a></h2>
+<p>以下屬性由 <code class="docutils literal notranslate"><span class="pre">/hand/status</span></code>（20 Hz）自動更新，直接讀即可。</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="API_adult.API.hand_online">
+<span class="sig-prename descclassname"><span class="pre">API.</span></span><span class="sig-name descname"><span class="pre">hand_online</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">bool</span><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#API_adult.API.hand_online" title="連結到這個定義"></a></dt>
+<dd><p>兩手是否在線。鍵為 <code class="docutils literal notranslate"><span class="pre">'left'</span></code> / <code class="docutils literal notranslate"><span class="pre">'right'</span></code>。</p>
+<p>判斷依據是「最近一次收到狀態的時間」，手拔掉或沒開機時為 <code class="docutils literal notranslate"><span class="pre">False</span></code>。</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="API_adult.API.hand_position">
+<span class="sig-prename descclassname"><span class="pre">API.</span></span><span class="sig-name descname"><span class="pre">hand_position</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#API_adult.API.hand_position" title="連結到這個定義"></a></dt>
+<dd><p>兩手六軸的**實際回讀位置**，每個值 0~255。手離線時為 <code class="docutils literal notranslate"><span class="pre">None</span></code>。</p>
+<p>關節順序為 1 拇指彎曲、2 拇指橫擺、3 食指、4 中指、5 無名指、6 小指。</p>
+<div class="admonition note">
+<p class="admonition-title">備註</p>
+<p>抓到東西時實際位置會**停在比目標大的地方**（被物體擋住），
+所以不能用「位置是否接近目標」來判斷動作有沒有完成。</p>
+</div>
+<p class="rubric">範例</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">if</span> <span class="n">api</span><span class="o">.</span><span class="n">hand_online</span><span class="p">[</span><span class="s1">&#39;left&#39;</span><span class="p">]:</span>
+<span class="gp">&gt;&gt;&gt; </span>    <span class="nb">print</span><span class="p">(</span><span class="n">api</span><span class="o">.</span><span class="n">hand_position</span><span class="p">[</span><span class="s1">&#39;left&#39;</span><span class="p">])</span>    <span class="c1"># [120, 60, 30, 28, 31, 29]</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="API_adult.API.hand_target">
+<span class="sig-prename descclassname"><span class="pre">API.</span></span><span class="sig-name descname"><span class="pre">hand_target</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#API_adult.API.hand_target" title="連結到這個定義"></a></dt>
+<dd><p>兩手六軸**最後下達的目標位置**。與 <a class="reference internal" href="#API_adult.API.hand_position" title="API_adult.API.hand_position"><code class="xref py py-attr docutils literal notranslate"><span class="pre">API.hand_position</span></code></a> 相減就是追隨誤差。</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="API_adult.API.hand_temperature">
+<span class="sig-prename descclassname"><span class="pre">API.</span></span><span class="sig-name descname"><span class="pre">hand_temperature</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#API_adult.API.hand_temperature" title="連結到這個定義"></a></dt>
+<dd><p>兩手六個馬達的溫度（攝氏）。室溫下約 30~45 度。</p>
+<p>夾持迴路內建過溫保護，溫度過高時會自動停止。</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="API_adult.API.hand_mass">
+<span class="sig-prename descclassname"><span class="pre">API.</span></span><span class="sig-name descname"><span class="pre">hand_mass</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#API_adult.API.hand_mass" title="連結到這個定義"></a></dt>
+<dd><p>兩手五根手指的觸覺壓力，順序為拇指、食指、中指、無名指、小指。</p>
+<p>數值是該手指 10x4=40 格壓力矩陣的**總和**，範圍 0~10200（不是公克）。
+實測空載為 0，所以讀到數字就代表真的碰到東西了。</p>
+<div class="admonition important">
+<p class="admonition-title">重要</p>
+<p><strong>預設是 ``None``。</strong> 訂閱壓感會讓手的控制迴路變鈍，所以節點只在夾持
+期間才訂閱。要在沒夾持時也讀壓力，先呼叫 <a class="reference internal" href="#API_adult.API.handTouch" title="API_adult.API.handTouch"><code class="xref py py-meth docutils literal notranslate"><span class="pre">API.handTouch()</span></code></a>(True)。</p>
+</div>
+<p class="rubric">範例</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">api</span><span class="o">.</span><span class="n">handTouch</span><span class="p">(</span><span class="kc">True</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mf">0.5</span><span class="p">)</span>                  <span class="c1"># 等第一筆資料</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">api</span><span class="o">.</span><span class="n">hand_mass</span><span class="p">[</span><span class="s1">&#39;left&#39;</span><span class="p">])</span>     <span class="c1"># [0, 0, 0, 0, 0]</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="API_adult.API.hand_touch_hold">
+<span class="sig-prename descclassname"><span class="pre">API.</span></span><span class="sig-name descname"><span class="pre">hand_touch_hold</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></em><a class="headerlink" href="#API_adult.API.hand_touch_hold" title="連結到這個定義"></a></dt>
+<dd><p>壓感是否處於常駐訂閱狀態，由 <a class="reference internal" href="#API_adult.API.handTouch" title="API_adult.API.handTouch"><code class="xref py py-meth docutils literal notranslate"><span class="pre">API.handTouch()</span></code></a> 控制。</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="API_adult.API.hand_grip_active">
+<span class="sig-prename descclassname"><span class="pre">API.</span></span><span class="sig-name descname"><span class="pre">hand_grip_active</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></em><a class="headerlink" href="#API_adult.API.hand_grip_active" title="連結到這個定義"></a></dt>
+<dd><p>夾持迴路是否還在執行中。</p>
+<p>這是手部動作裡**唯一可靠的「做完了」訊號** —— 它是壓力閉迴路的真實狀態，
+不是靠時間或位置推估的。所以沒有提供阻塞式的 wait 函式，要等就自己輪詢：</p>
+<p class="rubric">範例</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">api</span><span class="o">.</span><span class="n">handGrip</span><span class="p">(</span><span class="s1">&#39;left&#39;</span><span class="p">,</span> <span class="n">threshold</span><span class="o">=</span><span class="mi">250</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">while</span> <span class="n">api</span><span class="o">.</span><span class="n">hand_grip_active</span><span class="p">:</span>
+<span class="gp">&gt;&gt;&gt; </span>    <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mf">0.05</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">api</span><span class="o">.</span><span class="n">hand_grip_reason</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="API_adult.API.hand_grip_reason">
+<span class="sig-prename descclassname"><span class="pre">API.</span></span><span class="sig-name descname"><span class="pre">hand_grip_reason</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></em><a class="headerlink" href="#API_adult.API.hand_grip_reason" title="連結到這個定義"></a></dt>
+<dd><p>上一次夾持的結束原因，例如 <code class="docutils literal notranslate"><span class="pre">'壓力到門檻（thumb,</span> <span class="pre">index）'</span></code>、
+<code class="docutils literal notranslate"><span class="pre">'閉合到目標位置'</span></code>、<code class="docutils literal notranslate"><span class="pre">'逾時'</span></code>。兩手分別夾持時會同時列出兩手的結果。</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="API_adult.API.hand_play_active">
+<span class="sig-prename descclassname"><span class="pre">API.</span></span><span class="sig-name descname"><span class="pre">hand_play_active</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></em><a class="headerlink" href="#API_adult.API.hand_play_active" title="連結到這個定義"></a></dt>
+<dd><p>手部動作序列（MotionList）是否還在播放中。</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="API_adult.API.hand_mode">
+<span class="sig-prename descclassname"><span class="pre">API.</span></span><span class="sig-name descname"><span class="pre">hand_mode</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></em><a class="headerlink" href="#API_adult.API.hand_mode" title="連結到這個定義"></a></dt>
+<dd><p>手部節點目前的模式。</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">'idle'</span></code> 閒置</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">'manual'</span></code> 手動（下過位置、速度或預設動作）</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">'grip'</span></code> 夾持迴路執行中</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">'motion'</span></code> 動作序列播放中</p></li>
+</ul>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="API_adult.API.hand_strategy">
+<span class="sig-prename descclassname"><span class="pre">API.</span></span><span class="sig-name descname"><span class="pre">hand_strategy</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></em><a class="headerlink" href="#API_adult.API.hand_strategy" title="連結到這個定義"></a></dt>
+<dd><p>手部動作檔目前使用的策略資料夾名稱（例如 <code class="docutils literal notranslate"><span class="pre">'ar'</span></code>）。</p>
+<p>從影像網頁切換策略時會即時跟著變，與 <code class="docutils literal notranslate"><span class="pre">strategy.ini</span></code> 一致。</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="API_adult.API.hand_presets">
+<span class="sig-prename descclassname"><span class="pre">API.</span></span><span class="sig-name descname"><span class="pre">hand_presets</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">dict</span></em><a class="headerlink" href="#API_adult.API.hand_presets" title="連結到這個定義"></a></dt>
+<dd><p>可用的預設手勢，鍵是手勢名稱，值是 <code class="docutils literal notranslate"><span class="pre">{'pos':</span> <span class="pre">[6</span> <span class="pre">個位置],</span> <span class="pre">'spd':</span> <span class="pre">[6</span> <span class="pre">個速度]}</span></code>。</p>
+<p>定義在 <code class="docutils literal notranslate"><span class="pre">hurocup_interface/js/hand_presets.js</span></code>，<strong>與網頁共用同一份</strong>，
+在 API 節點啟動時讀入一次。</p>
+<p class="rubric">範例</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="n">api</span><span class="o">.</span><span class="n">hand_presets</span><span class="p">))</span>
+<span class="go">[&#39;OK&#39;, &#39;一&#39;, &#39;七&#39;, &#39;三&#39;, &#39;中指&#39;, &#39;九&#39;, &#39;二&#39;, &#39;五&#39;, &#39;八&#39;, &#39;六&#39;,</span>
+<span class="go"> &#39;四&#39;, &#39;張開&#39;, &#39;握拳&#39;, &#39;搖滾&#39;, &#39;蜘蛛人&#39;, &#39;點贊&#39;]</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="ZedCamera.html" class="btn btn-neutral float-left" title="ZED 相機功能 (ZED Camera)(大人型)" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="System.html" class="btn btn-neutral float-right" title="系統進程與狀態 (System &amp; Process)" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Yang,Shu-kai.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

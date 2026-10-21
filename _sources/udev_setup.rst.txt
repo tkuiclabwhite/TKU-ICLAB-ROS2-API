@@ -8,11 +8,21 @@ U2D2（兩台皆需設定）
 
 U2D2 是 Dynamixel 馬達的 USB 轉接器，兩台機器人各有 3 顆，需依序號綁定固定名稱。
 
-.. code-block:: bash
+.. tabs::
 
-   sudo nano /etc/udev/rules.d/99-u2d2.rules
+   .. tab:: 小人型 (KID)
 
-填入以下內容（序號依各台機器人實際情況填寫）：
+      .. code-block:: bash
+
+         sudo nano /etc/udev/rules.d/99-U2D2.rules
+
+   .. tab:: 大人型 (ADULT)
+
+      .. code-block:: bash
+
+         sudo nano /etc/udev/rules.d/99-u2d2.rules
+
+填入以下內容（``<序號N>`` 換成該台機器實際的 U2D2 序號，每台都不同）：
 
 .. tabs::
 
@@ -20,17 +30,20 @@ U2D2 是 Dynamixel 馬達的 USB 轉接器，兩台機器人各有 3 顆，需�
 
       .. code-block:: text
 
-         SUBSYSTEM=="tty", ATTRS{serial}=="FTA2U1JF", SYMLINK+="U2D2_P1", GROUP="dialout", MODE="0660", RUN+="/bin/sh -c 'echo 1 > /sys/bus/usb-serial/devices/%k/latency_timer'"
-         SUBSYSTEM=="tty", ATTRS{serial}=="FT3FSJEP", SYMLINK+="U2D2_P2", GROUP="dialout", MODE="0660", RUN+="/bin/sh -c 'echo 1 > /sys/bus/usb-serial/devices/%k/latency_timer'"
-         SUBSYSTEM=="tty", ATTRS{serial}=="FT45B9HW", SYMLINK+="U2D2_P3", GROUP="dialout", MODE="0660", RUN+="/bin/sh -c 'echo 1 > /sys/bus/usb-serial/devices/%k/latency_timer'"
+         # U2D2 Port 1
+         ACTION=="add", SUBSYSTEM=="tty", ATTRS{idVendor}=="0403", ATTRS{idProduct}=="6014", ATTRS{serial}=="<序號1>", RUN+="/bin/sh -c 'echo 1 > /sys/class/tty/%k/device/latency_timer'", SYMLINK+="U2D2_P1", MODE="0666"
+         # U2D2 Port 2
+         ACTION=="add", SUBSYSTEM=="tty", ATTRS{idVendor}=="0403", ATTRS{idProduct}=="6014", ATTRS{serial}=="<序號2>", RUN+="/bin/sh -c 'echo 1 > /sys/class/tty/%k/device/latency_timer'", SYMLINK+="U2D2_P2", MODE="0666"
+         # U2D2 Port 3
+         ACTION=="add", SUBSYSTEM=="tty", ATTRS{idVendor}=="0403", ATTRS{idProduct}=="6014", ATTRS{serial}=="<序號3>", RUN+="/bin/sh -c 'echo 1 > /sys/class/tty/%k/device/latency_timer'", SYMLINK+="U2D2_P3", MODE="0666"
 
    .. tab:: 大人型 (ADULT)
 
       .. code-block:: text
 
-         SUBSYSTEM=="tty", ATTRS{serial}=="<ADULT_U2D2_SERIAL_1>", SYMLINK+="U2D2_P1", GROUP="dialout", MODE="0660", RUN+="/bin/sh -c 'echo 1 > /sys/bus/usb-serial/devices/%k/latency_timer'"
-         SUBSYSTEM=="tty", ATTRS{serial}=="<ADULT_U2D2_SERIAL_2>", SYMLINK+="U2D2_P2", GROUP="dialout", MODE="0660", RUN+="/bin/sh -c 'echo 1 > /sys/bus/usb-serial/devices/%k/latency_timer'"
-         SUBSYSTEM=="tty", ATTRS{serial}=="<ADULT_U2D2_SERIAL_3>", SYMLINK+="U2D2_P3", GROUP="dialout", MODE="0660", RUN+="/bin/sh -c 'echo 1 > /sys/bus/usb-serial/devices/%k/latency_timer'"
+         SUBSYSTEM=="tty", ATTRS{idVendor}=="0403", ATTRS{idProduct}=="6014", ATTRS{serial}=="<序號1>", SYMLINK+="U2D2_P1", MODE="0666", GROUP="dialout", ENV{ID_MM_DEVICE_IGNORE}="1", ATTR{device/latency_timer}="1"
+         SUBSYSTEM=="tty", ATTRS{idVendor}=="0403", ATTRS{idProduct}=="6014", ATTRS{serial}=="<序號2>", SYMLINK+="U2D2_P2", MODE="0666", GROUP="dialout", ENV{ID_MM_DEVICE_IGNORE}="1", ATTR{device/latency_timer}="1"
+         SUBSYSTEM=="tty", ATTRS{idVendor}=="0403", ATTRS{idProduct}=="6014", ATTRS{serial}=="<序號3>", SYMLINK+="U2D2_P3", MODE="0666", GROUP="dialout", ENV{ID_MM_DEVICE_IGNORE}="1", ATTR{device/latency_timer}="1"
 
 查詢 U2D2 序號（接上後執行）：
 

@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>套件安裝 &mdash; TKU ICLAB ROS2 API 2026.05.26 說明文件</title>
+  <title>套件安裝 &mdash; TKU ICLAB ROS2 API 2026.10.20 說明文件</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
@@ -15,7 +15,7 @@
   
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=a24187a8"></script>
+      <script src="_static/documentation_options.js?v=e1487e8d"></script>
       <script src="_static/doctools.js?v=9bcbadda"></script>
       <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
       <script src="_static/clipboard.min.js?v=a7894cd8"></script>
@@ -57,6 +57,7 @@
 <li class="toctree-l1"><a class="reference internal" href="Motion.html">馬達控制 (Motion Control)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="VisionSensors.html">視覺與感測器數據 (Vision &amp; Sensors)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="ZedCamera.html">ZED 相機功能 (ZED Camera)(大人型)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Hand.html">靈巧手 (LinkerHand O6)(大人型)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="System.html">系統進程與狀態 (System &amp; Process)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Other.html">未實驗分類(Other)</a></li>
 </ul>
@@ -76,10 +77,23 @@
 <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="ros2_install.html">ROS2 安裝（Humble）</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">套件安裝</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#id2">系統底層</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#rosdep">rosdep 初始化</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#apt">apt 套件</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#intel-realsense">Intel RealSense</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#pip">pip 套件</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#imu-xsens-mti">機身 IMU (Xsens MTi) (大人型)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#ros">ROS 相依</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#driver">driver</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id3">參數設定</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#pin-uart">40-pin UART</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#linkerhand-o6">靈巧手 (LinkerHand O6) (大人型)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#peak-usb-can">PEAK USB-CAN 驅動</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#can">CAN 介面設定</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#python">Python 套件</a></li>
+</ul>
+</li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="udev_setup.html">udev 規則</a></li>
@@ -120,6 +134,77 @@
              
   <section id="id1">
 <h1>套件安裝<a class="headerlink" href="#id1" title="連結到這個標頭"></a></h1>
+<section id="id2">
+<h2>系統底層<a class="headerlink" href="#id2" title="連結到這個標頭"></a></h2>
+<p>這幾項不是 apt / pip 裝的，要照各自的安裝程序走，<strong>換版前先確認其他東西跟得上</strong>。</p>
+<div class="sphinx-tabs docutils container">
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-0-0-0" aria-selected="true" class="sphinx-tabs-tab" id="tab-0-0-0" name="0-0" role="tab" tabindex="0">小人型 (KID)</button><button aria-controls="panel-0-0-1" aria-selected="false" class="sphinx-tabs-tab" id="tab-0-0-1" name="0-1" role="tab" tabindex="-1">大人型 (ADULT)</button></div><div aria-labelledby="tab-0-0-0" class="sphinx-tabs-panel" id="panel-0-0-0" name="0-0" role="tabpanel" tabindex="0"><table class="docutils align-default">
+<colgroup>
+<col style="width: 26.0%" />
+<col style="width: 26.0%" />
+<col style="width: 48.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>項目</p></th>
+<th class="head"><p>已驗證版本</p></th>
+<th class="head"><p>備註</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>JetPack</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">6.0+b106</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">dpkg</span> <span class="pre">-l</span> <span class="pre">nvidia-jetpack</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>L4T</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">R36.3.0</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cat</span> <span class="pre">/etc/nv_tegra_release</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Ubuntu</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">22.04.5</span> <span class="pre">LTS</span></code></p></td>
+<td><p>kernel <code class="docutils literal notranslate"><span class="pre">5.15.136-tegra</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div><div aria-labelledby="tab-0-0-1" class="sphinx-tabs-panel" hidden="true" id="panel-0-0-1" name="0-1" role="tabpanel" tabindex="0"><table class="docutils align-default">
+<colgroup>
+<col style="width: 26.0%" />
+<col style="width: 26.0%" />
+<col style="width: 48.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>項目</p></th>
+<th class="head"><p>已驗證版本</p></th>
+<th class="head"><p>備註</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>JetPack</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">6.2.1+b38</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">dpkg</span> <span class="pre">-l</span> <span class="pre">nvidia-jetpack</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>L4T</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">R36.4.3</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cat</span> <span class="pre">/etc/nv_tegra_release</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Ubuntu</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">22.04.5</span> <span class="pre">LTS</span></code></p></td>
+<td><p>kernel <code class="docutils literal notranslate"><span class="pre">5.15.148-tegra</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>ZED SDK</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">5.0.6</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/usr/local/zed/tools/ZED_Explorer</span> <span class="pre">--version</span></code>。
+搭配 <code class="docutils literal notranslate"><span class="pre">zed-ros2-wrapper</span></code> 5.0.0（已 vendor 進 <code class="docutils literal notranslate"><span class="pre">src/</span></code>）</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>PEAK CAN 驅動</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Release_20240116_n</span></code>（chardev 8.17.0）</p></td>
+<td><p>靈巧手走 CAN 要裝。<code class="docutils literal notranslate"><span class="pre">modinfo</span> <span class="pre">pcan</span></code> /
+<code class="docutils literal notranslate"><span class="pre">cat</span> <span class="pre">/sys/class/pcan/version</span></code>。
+驅動會自己裝 <code class="docutils literal notranslate"><span class="pre">/etc/udev/rules.d/45-pcan.rules</span></code>，不用手寫</p></td>
+</tr>
+</tbody>
+</table>
+</div></div>
+</section>
 <section id="rosdep">
 <h2>rosdep 初始化<a class="headerlink" href="#rosdep" title="連結到這個標頭"></a></h2>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>python3-rosdep
@@ -131,8 +216,16 @@ rosdep<span class="w"> </span>install<span class="w"> </span>--from-paths<span c
 </section>
 <section id="apt">
 <h2>apt 套件<a class="headerlink" href="#apt" title="連結到這個標頭"></a></h2>
+<p>指定版本的寫法是 <code class="docutils literal notranslate"><span class="pre">套件名=版本</span></code>：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>ros-humble-rosbridge-server<span class="o">=</span><span class="m">2</span>.0.4-1jammy.20260217.150402
+</pre></div>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">警告</p>
+<p>ROS 的 apt repo <strong>會汰除舊版本</strong>，所以上面那種精確釘版過一段時間可能裝不到。
+建議只對「換新版曾經出過問題」的套件釘版本，其他照已驗證版本當參考就好。</p>
+</div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>python3-colcon-common-extensions
-sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>python3-pydantic
 sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>python3-tk
 sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>byobu
 sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span><span class="se">\</span>
@@ -148,57 +241,381 @@ sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> <
 <span class="w">  </span>libv4l-dev<span class="w"> </span>v4l-utils
 </pre></div>
 </div>
-</section>
-<section id="intel-realsense">
-<h2>Intel RealSense<a class="headerlink" href="#intel-realsense" title="連結到這個標頭"></a></h2>
-<p>需先加入 Intel 官方 APT 來源再安裝：</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>mkdir<span class="w"> </span>-p<span class="w"> </span>/etc/apt/keyrings
-curl<span class="w"> </span>-sSf<span class="w"> </span>https://librealsense.intel.com/Debian/librealsense.pgp<span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>sudo<span class="w"> </span>tee<span class="w"> </span>/etc/apt/keyrings/librealsense.pgp<span class="w"> </span>&gt;<span class="w"> </span>/dev/null
-
-<span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;deb [signed-by=/etc/apt/keyrings/librealsense.pgp] \</span>
-<span class="s2">https://librealsense.intel.com/Debian/apt-repo \</span>
-<span class="k">$(</span>lsb_release<span class="w"> </span>-cs<span class="k">)</span><span class="s2"> main&quot;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>sudo<span class="w"> </span>tee<span class="w"> </span>/etc/apt/sources.list.d/librealsense.list
-
-sudo<span class="w"> </span>apt<span class="w"> </span>update
-sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>librealsense2-dev
-</pre></div>
-</div>
+<table class="docutils align-default" id="id4">
+<caption><span class="caption-text">已驗證版本（大人型 172.17.121.11）</span><a class="headerlink" href="#id4" title="連結到這個表格"></a></caption>
+<colgroup>
+<col style="width: 46.0%" />
+<col style="width: 26.0%" />
+<col style="width: 28.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>套件</p></th>
+<th class="head"><p>版本</p></th>
+<th class="head"><p>用途</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">python3-colcon-common-extensions</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.3.0-100</span></code></p></td>
+<td><p>編譯</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">python3-tk</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">3.10.8-1~22.04</span></code></p></td>
+<td><p>matplotlib 的 Tk 後端</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">byobu</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">5.133-1</span></code></p></td>
+<td><p>終端機分頁（方便用，不是相依套件）</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ros-humble-rosbridge-server</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">2.0.4</span></code></p></td>
+<td><p>網頁 ↔ ROS 的橋接（port 9090）</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ros-humble-cv-bridge</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">3.2.1</span></code></p></td>
+<td><p>影像與 ROS 訊息互轉</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ros-humble-image-transport-plugins</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">2.5.4</span></code></p></td>
+<td><p>影像壓縮傳輸</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ros-humble-camera-info-manager</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">3.1.12</span></code></p></td>
+<td><p>usb_cam 用</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ros-humble-ament-cmake-auto</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1.3.12</span></code></p></td>
+<td><p>編譯 usb_cam 用</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ros-humble-web-video-server</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">3.0.0</span></code></p></td>
+<td><p>網頁看即時影像</p></td>
+</tr>
+</tbody>
+</table>
 </section>
 <section id="pip">
 <h2>pip 套件<a class="headerlink" href="#pip" title="連結到這個標頭"></a></h2>
-<div class="admonition note">
-<p class="admonition-title">備註</p>
-<p><code class="docutils literal notranslate"><span class="pre">numpy</span></code> 需限制版本在 2.0 以下，避免與其他套件不相容。</p>
-</div>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">&quot;numpy&lt;2&quot;</span>
-pip<span class="w"> </span>install<span class="w"> </span>opencv-python
-pip<span class="w"> </span>install<span class="w"> </span>Pillow
-pip<span class="w"> </span>install<span class="w"> </span>pyserial
-pip<span class="w"> </span>install<span class="w"> </span>PyYAML
-pip<span class="w"> </span>install<span class="w"> </span>pydantic
-pip<span class="w"> </span>install<span class="w"> </span>dynamixel-sdk
-pip<span class="w"> </span>install<span class="w"> </span>pupil-apriltags
-pip<span class="w"> </span>install<span class="w"> </span>matplotlib
-pip<span class="w"> </span>install<span class="w"> </span>mediapipe
-pip<span class="w"> </span>install<span class="w"> </span>ultralytics
-pip<span class="w"> </span>install<span class="w"> </span>torch
+<div class="admonition important">
+<p class="admonition-title">重要</p>
+<p><strong>``torch`` 不可以直接 ``pip install torch``。</strong></p>
+<p>Jetson 要的是 NVIDIA 提供的 CUDA 版 wheel。實機上裝的是
+<code class="docutils literal notranslate"><span class="pre">torch</span> <span class="pre">2.8.0</span></code>（CUDA 12.6、wheel tag <code class="docutils literal notranslate"><span class="pre">cp310-cp310-linux_aarch64</span></code>）、
+<code class="docutils literal notranslate"><span class="pre">torchvision</span> <span class="pre">0.23.0</span></code>，<code class="docutils literal notranslate"><span class="pre">torch.cuda.is_available()</span></code> 為 True。
+PyPI 上的 aarch64 wheel <strong>沒有 CUDA</strong>，裝錯的話 <code class="docutils literal notranslate"><span class="pre">ultralytics</span></code>
+會掉到 CPU 跑，慢到不能用而且**不會有任何錯誤訊息**。</p>
+<p>安裝來源要跟 JetPack 版本對應（JetPack 6.2 → CUDA 12.6）。
+確切的安裝指令請向系統負責人確認後補上這一節。</p>
+<p>裝完一定要驗：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>-c<span class="w"> </span><span class="s2">&quot;import torch; print(torch.__version__, torch.version.cuda, torch.cuda.is_available())&quot;</span>
+<span class="c1"># 預期：2.8.0 12.6 True</span>
 </pre></div>
 </div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">備註</p>
+<p><code class="docutils literal notranslate"><span class="pre">numpy</span></code> 需限制在 2.0 以下，避免與其他套件不相容。</p>
+</div>
+<table class="docutils align-default" id="id5">
+<caption><span class="caption-text">已驗證版本</span><a class="headerlink" href="#id5" title="連結到這個表格"></a></caption>
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 20.0%" />
+<col style="width: 20.0%" />
+<col style="width: 30.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>套件</p></th>
+<th class="head"><p>小人型</p></th>
+<th class="head"><p>大人型</p></th>
+<th class="head"><p>誰在用</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">numpy</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1.26.4</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1.26.4</span></code></p></td>
+<td><p>影像處理全線</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">opencv-python</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">4.9.0.80</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">4.8.1.78</span></code></p></td>
+<td><p>影像處理全線</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Pillow</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">9.0.1</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">9.0.1</span></code></p></td>
+<td><p>影像處理全線</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">pyserial</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">3.5</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">3.5</span></code></p></td>
+<td><p>馬達與感測器的序列埠通訊</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">PyYAML</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">5.4.1</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">6.0.2</span></code></p></td>
+<td><p>讀各種 <code class="docutils literal notranslate"><span class="pre">.yaml</span></code> 設定</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">pydantic</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1.10.26</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1.10.26</span></code></p></td>
+<td><p>設定驗證</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">dynamixel-sdk</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">4.0.3</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">3.8.4</span></code></p></td>
+<td><p>Dynamixel 馬達</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">pupil-apriltags</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1.0.4.post11</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1.0.4.post11</span></code></p></td>
+<td><p>AprilTag 偵測</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">matplotlib</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">3.5.1</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">3.5.1</span></code></p></td>
+<td><p>波形圖、除錯用圖表</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mediapipe</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.10.15</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.10.13</span></code></p></td>
+<td><p>人體姿態</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ultralytics</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">8.4.39</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">8.4.34</span></code></p></td>
+<td><p>YOLO 推論</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">scipy</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1.8.0</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1.8.0</span></code></p></td>
+<td><p>逆運動學（<code class="docutils literal notranslate"><span class="pre">strategy/bb/ik_solve.py</span></code>）</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">flask</span></code></p></td>
+<td><p>未安裝</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">3.1.3</span></code></p></td>
+<td><p>熱點管理 API（<code class="docutils literal notranslate"><span class="pre">usb_cam/launch/hotspot_api.py</span></code>，大人型才有）</p></td>
+</tr>
+</tbody>
+</table>
+<p>安裝時用 <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">套件==版本</span></code>，版本照上表自己那一欄。
+整段複製貼上即可，每一行都是獨立可執行的指令。</p>
 <div class="sphinx-tabs docutils container">
-<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-0-0-0" aria-selected="true" class="sphinx-tabs-tab" id="tab-0-0-0" name="0-0" role="tab" tabindex="0">小人型 (KID)</button><button aria-controls="panel-0-0-1" aria-selected="false" class="sphinx-tabs-tab" id="tab-0-0-1" name="0-1" role="tab" tabindex="-1">大人型 (ADULT)</button></div><div aria-labelledby="tab-0-0-0" class="sphinx-tabs-panel" id="panel-0-0-0" name="0-0" role="tabpanel" tabindex="0"><p>KID 不需額外安裝 GPIO 相關套件。</p>
-</div><div aria-labelledby="tab-0-0-1" class="sphinx-tabs-panel" hidden="true" id="panel-0-0-1" name="0-1" role="tabpanel" tabindex="0"><p>ADULT 使用 Jetson AGX 的實體 GPIO，需額外安裝：</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>Jetson.GPIO
-sudo<span class="w"> </span>groupadd<span class="w"> </span>-f<span class="w"> </span>-r<span class="w"> </span>gpio
-sudo<span class="w"> </span>usermod<span class="w"> </span>-a<span class="w"> </span>-G<span class="w"> </span>gpio<span class="w"> </span><span class="nv">$USER</span>
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-1-1-0" aria-selected="true" class="sphinx-tabs-tab" id="tab-1-1-0" name="1-0" role="tab" tabindex="0">小人型 (KID)</button><button aria-controls="panel-1-1-1" aria-selected="false" class="sphinx-tabs-tab" id="tab-1-1-1" name="1-1" role="tab" tabindex="-1">大人型 (ADULT)</button></div><div aria-labelledby="tab-1-1-0" class="sphinx-tabs-panel" id="panel-1-1-0" name="1-0" role="tabpanel" tabindex="0"><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">&quot;numpy==1.26.4&quot;</span>
+pip<span class="w"> </span>install<span class="w"> </span><span class="s2">&quot;opencv-python==4.9.0.80&quot;</span>
+pip<span class="w"> </span>install<span class="w"> </span><span class="s2">&quot;Pillow==9.0.1&quot;</span>
+pip<span class="w"> </span>install<span class="w"> </span><span class="s2">&quot;pyserial==3.5&quot;</span>
+pip<span class="w"> </span>install<span class="w"> </span><span class="s2">&quot;PyYAML==5.4.1&quot;</span>
+pip<span class="w"> </span>install<span class="w"> </span><span class="s2">&quot;pydantic==1.10.26&quot;</span>
+pip<span class="w"> </span>install<span class="w"> </span><span class="s2">&quot;dynamixel-sdk==4.0.3&quot;</span>
+pip<span class="w"> </span>install<span class="w"> </span><span class="s2">&quot;pupil-apriltags==1.0.4.post11&quot;</span>
+pip<span class="w"> </span>install<span class="w"> </span><span class="s2">&quot;matplotlib==3.5.1&quot;</span>
+pip<span class="w"> </span>install<span class="w"> </span><span class="s2">&quot;mediapipe==0.10.15&quot;</span>
+pip<span class="w"> </span>install<span class="w"> </span><span class="s2">&quot;ultralytics==8.4.39&quot;</span>
+pip<span class="w"> </span>install<span class="w"> </span><span class="s2">&quot;scipy==1.8.0&quot;</span>
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-1-1-1" class="sphinx-tabs-panel" hidden="true" id="panel-1-1-1" name="1-1" role="tabpanel" tabindex="0"><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">&quot;numpy==1.26.4&quot;</span>
+pip<span class="w"> </span>install<span class="w"> </span><span class="s2">&quot;opencv-python==4.8.1.78&quot;</span>
+pip<span class="w"> </span>install<span class="w"> </span><span class="s2">&quot;Pillow==9.0.1&quot;</span>
+pip<span class="w"> </span>install<span class="w"> </span><span class="s2">&quot;pyserial==3.5&quot;</span>
+pip<span class="w"> </span>install<span class="w"> </span><span class="s2">&quot;PyYAML==6.0.2&quot;</span>
+pip<span class="w"> </span>install<span class="w"> </span><span class="s2">&quot;pydantic==1.10.26&quot;</span>
+pip<span class="w"> </span>install<span class="w"> </span><span class="s2">&quot;dynamixel-sdk==3.8.4&quot;</span>
+pip<span class="w"> </span>install<span class="w"> </span><span class="s2">&quot;pupil-apriltags==1.0.4.post11&quot;</span>
+pip<span class="w"> </span>install<span class="w"> </span><span class="s2">&quot;matplotlib==3.5.1&quot;</span>
+pip<span class="w"> </span>install<span class="w"> </span><span class="s2">&quot;mediapipe==0.10.13&quot;</span>
+pip<span class="w"> </span>install<span class="w"> </span><span class="s2">&quot;ultralytics==8.4.34&quot;</span>
+pip<span class="w"> </span>install<span class="w"> </span><span class="s2">&quot;scipy==1.8.0&quot;</span>
+pip<span class="w"> </span>install<span class="w"> </span><span class="s2">&quot;flask==3.1.3&quot;</span>
 </pre></div>
 </div>
 </div></div>
 <div class="admonition note">
 <p class="admonition-title">備註</p>
-<p>以上套件清單可能不完整，若執行時出現 <code class="docutils literal notranslate"><span class="pre">ModuleNotFoundError</span></code>，請依錯誤訊息補裝對應套件，並回報系統負責人。</p>
+<p><code class="docutils literal notranslate"><span class="pre">torch</span></code> <strong>不在上面那串裡</strong> —— 它要用 NVIDIA 的 Jetson wheel，見上方的警告。</p>
 </div>
+<div class="sphinx-tabs docutils container">
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-2-2-0" aria-selected="true" class="sphinx-tabs-tab" id="tab-2-2-0" name="2-0" role="tab" tabindex="0">小人型 (KID)</button><button aria-controls="panel-2-2-1" aria-selected="false" class="sphinx-tabs-tab" id="tab-2-2-1" name="2-1" role="tab" tabindex="-1">大人型 (ADULT)</button></div><div aria-labelledby="tab-2-2-0" class="sphinx-tabs-panel" id="panel-2-2-0" name="2-0" role="tabpanel" tabindex="0"><p>KID 不需安裝 GPIO 相關套件。</p>
+</div><div aria-labelledby="tab-2-2-1" class="sphinx-tabs-panel" hidden="true" id="panel-2-2-1" name="2-1" role="tabpanel" tabindex="0"><p><strong>GPIO</strong>：使用 Jetson AGX 的實體 GPIO。</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>Jetson.GPIO<span class="o">==</span><span class="m">2</span>.1.7
+sudo<span class="w"> </span>groupadd<span class="w"> </span>-f<span class="w"> </span>-r<span class="w"> </span>gpio
+sudo<span class="w"> </span>usermod<span class="w"> </span>-a<span class="w"> </span>-G<span class="w"> </span>gpio<span class="w"> </span><span class="nv">$USER</span>
+</pre></div>
+</div>
+<p><strong>官方 GUI（選用）</strong>：我們平常用網頁介面，這兩個只有要跑 LinkerHand
+官方的 PyQt GUI（<code class="docutils literal notranslate"><span class="pre">gui_control</span></code> / <code class="docutils literal notranslate"><span class="pre">graphic_display</span></code> /
+<code class="docutils literal notranslate"><span class="pre">pressure_diagram</span></code>）才需要。</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span><span class="nv">PyQt5</span><span class="o">==</span><span class="m">5</span>.15.6
+pip<span class="w"> </span>install<span class="w"> </span><span class="nv">pyqtgraph</span><span class="o">==</span><span class="m">0</span>.12.4
+</pre></div>
+</div>
+</div></div>
+</section>
+<section id="imu-xsens-mti">
+<h2>機身 IMU (Xsens MTi) (大人型)<a class="headerlink" href="#imu-xsens-mti" title="連結到這個標頭"></a></h2>
+<div class="admonition note">
+<p class="admonition-title">備註</p>
+<p>本節為 <strong>大人型專用</strong>。小人型使用 ESP32 作為 IMU 介面，見 <a class="reference internal" href="udev_setup.html"><span class="doc">udev 規則</span></a>。</p>
+</div>
+<section id="ros">
+<h3>ROS 相依<a class="headerlink" href="#ros" title="連結到這個標頭"></a></h3>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>ros-humble-nmea-msgs<span class="w"> </span>ros-humble-mavros-msgs
+</pre></div>
+</div>
+<p>已驗證版本：<code class="docutils literal notranslate"><span class="pre">ros-humble-nmea-msgs</span></code> <code class="docutils literal notranslate"><span class="pre">2.0.0</span></code>、<code class="docutils literal notranslate"><span class="pre">ros-humble-mavros-msgs</span></code> <code class="docutils literal notranslate"><span class="pre">2.14.0</span></code>。</p>
+</section>
+<section id="driver">
+<h3>driver<a class="headerlink" href="#driver" title="連結到這個標頭"></a></h3>
+<p>官方 driver <strong>放在獨立的 workspace</strong>，不在 <code class="docutils literal notranslate"><span class="pre">ros2_adult</span></code> 裡：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>~
+git<span class="w"> </span>clone<span class="w"> </span>--branch<span class="w"> </span>ros2<span class="w"> </span>https://github.com/xsenssupport/Xsens_MTi_ROS_Driver_and_Ntrip_Client.git
+mv<span class="w"> </span>Xsens_MTi_ROS_Driver_and_Ntrip_Client<span class="w"> </span>xsens_ws
+<span class="nb">cd</span><span class="w"> </span>~/xsens_ws
+colcon<span class="w"> </span>build<span class="w"> </span>--symlink-install
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">備註</p>
+<p>實機上的目錄名稱是 <code class="docutils literal notranslate"><span class="pre">~/xsens_ws</span></code>。<code class="docutils literal notranslate"><span class="pre">camera.launch.py</span></code> 用
+<code class="docutils literal notranslate"><span class="pre">get_package_share_directory('xsens_mti_ros2_driver')</span></code> 找它，
+所以建完要 <code class="docutils literal notranslate"><span class="pre">source</span> <span class="pre">~/xsens_ws/install/setup.bash</span></code>。</p>
+</div>
+</section>
+<section id="id3">
+<h3>參數設定<a class="headerlink" href="#id3" title="連結到這個標頭"></a></h3>
+<p>編 <code class="docutils literal notranslate"><span class="pre">~/xsens_ws/src/xsens_mti_ros2_driver/param/xsens_mti_node.yaml</span></code>，
+改成下面四個值（其餘保持原樣）：</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">scan_for_devices</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span><span class="w">                      </span><span class="c1"># 務必 false，見下方警告</span>
+<span class="nt">port</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;/dev/ttyTHS1&#39;</span><span class="w">                         </span><span class="c1"># AGX 40-pin 排針 UART（pin 8 TX / pin 10 RX）</span>
+<span class="nt">baudrate</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">115200</span><span class="w">                             </span><span class="c1"># MTi-620 出廠鮑率</span>
+<span class="nt">port_config_hardware_flow_control</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span><span class="w">     </span><span class="c1"># GPIO UART 只接 TX/RX，沒接 RTS/CTS</span>
+</pre></div>
+</div>
+<div class="admonition danger">
+<p class="admonition-title">危險</p>
+<p><strong>``scan_for_devices`` 一定要是 ``false``。</strong>
+全域掃描會對每一個 <code class="docutils literal notranslate"><span class="pre">ttyUSB</span></code> 輪流送 Xsens 的握手封包，
+<strong>包括接著 Dynamixel 匯流排的 U2D2</strong> —— 等於對馬達亂送資料。</p>
+</div>
+<p>改完驗一下沒打壞格式：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>~/xsens_ws/src/xsens_mti_ros2_driver/param
+python3<span class="w"> </span>-c<span class="w"> </span><span class="s2">&quot;import yaml; yaml.safe_load(open(&#39;xsens_mti_node.yaml&#39;)); print(&#39;YAML valid&#39;)&quot;</span>
+grep<span class="w"> </span>-nE<span class="w"> </span><span class="s2">&quot;scan_for_devices:|^\s+port:|^\s+baudrate:|flow_control&quot;</span><span class="w"> </span>xsens_mti_node.yaml
+</pre></div>
+</div>
+</section>
+<section id="pin-uart">
+<h3>40-pin UART<a class="headerlink" href="#pin-uart" title="連結到這個標頭"></a></h3>
+<p>預設 <code class="docutils literal notranslate"><span class="pre">/dev/ttyTHS1</span></code> 被系統的除錯主控台佔用，要先關掉：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>systemctl<span class="w"> </span>stop<span class="w"> </span>nvgetty
+sudo<span class="w"> </span>systemctl<span class="w"> </span>disable<span class="w"> </span>nvgetty
+sudo<span class="w"> </span>usermod<span class="w"> </span>-aG<span class="w"> </span>dialout<span class="w"> </span><span class="nv">$USER</span>
+sudo<span class="w"> </span>reboot
+</pre></div>
+</div>
+<p>重開後確認裝置存在：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ls<span class="w"> </span>-l<span class="w"> </span>/dev/ttyTHS*
+<span class="c1"># 預期看到 /dev/ttyTHS1（group 為 dialout）</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">備註</p>
+<p><strong>沒有 ``/dev/ttyTHS0``。</strong> AGX Orin 上 40-pin 排針的 UART 是 <code class="docutils literal notranslate"><span class="pre">ttyTHS1</span></code>，
+填 <code class="docutils literal notranslate"><span class="pre">ttyTHS0</span></code> driver 會一直重試連不上。</p>
+<p>改用 USB 轉接板時才需要下面這條 udev 規則（走 GPIO UART 不需要）：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>tee<span class="w"> </span>/etc/udev/rules.d/99-ftdi-latency.rules<span class="w"> </span><span class="s">&lt;&lt; &#39;EOF&#39;</span>
+<span class="s">ACTION==&quot;add&quot;, SUBSYSTEM==&quot;usb-serial&quot;, DRIVER==&quot;ftdi_sio&quot;, ATTR{latency_timer}=&quot;1&quot;</span>
+<span class="s">EOF</span>
+sudo<span class="w"> </span>udevadm<span class="w"> </span>control<span class="w"> </span>--reload
+</pre></div>
+</div>
+</div>
+</section>
+</section>
+<section id="linkerhand-o6">
+<h2>靈巧手 (LinkerHand O6) (大人型)<a class="headerlink" href="#linkerhand-o6" title="連結到這個標頭"></a></h2>
+<div class="admonition note">
+<p class="admonition-title">備註</p>
+<p>本節為 <strong>大人型專用</strong>。小人型沒有配備靈巧手。</p>
+</div>
+<section id="peak-usb-can">
+<h3>PEAK USB-CAN 驅動<a class="headerlink" href="#peak-usb-can" title="連結到這個標頭"></a></h3>
+<p>手走 CAN，需要 PEAK 的核心模組。<strong>已驗證版本 8.17.0</strong>：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>build-essential<span class="w"> </span>libpopt-dev
+<span class="nb">cd</span><span class="w"> </span>~
+wget<span class="w"> </span>https://www.peak-system.com/fileadmin/media/linux/files/peak-linux-driver-8.17.0.tar.gz
+tar<span class="w"> </span>-xzvf<span class="w"> </span>peak-linux-driver-8.17.0.tar.gz
+<span class="nb">cd</span><span class="w"> </span>peak-linux-driver-8.17.0
+make<span class="w"> </span><span class="nv">NET</span><span class="o">=</span>NETDEV_SUPPORT
+sudo<span class="w"> </span>make<span class="w"> </span>install
+sudo<span class="w"> </span>modprobe<span class="w"> </span>pcan
+</pre></div>
+</div>
+<div class="admonition important">
+<p class="admonition-title">重要</p>
+<p><strong>一定要 netdev 版。</strong> 我們是用 <code class="docutils literal notranslate"><span class="pre">ip</span> <span class="pre">link</span></code> 操作 <code class="docutils literal notranslate"><span class="pre">can2</span></code> / <code class="docutils literal notranslate"><span class="pre">can3</span></code> 這種網路介面，
+不是 chardev 的 <code class="docutils literal notranslate"><span class="pre">/dev/pcan*</span></code>。裝完這樣驗：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>modinfo<span class="w"> </span>pcan<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-E<span class="w"> </span><span class="s2">&quot;^version|^description&quot;</span>
+<span class="c1"># 預期：version: Release_20240116_n</span>
+<span class="c1">#       description: Netdev driver for PEAK-System CAN interfaces</span>
+
+ls<span class="w"> </span>/dev/pcan*<span class="w"> </span><span class="m">2</span>&gt;/dev/null
+<span class="c1"># 預期：沒有東西（有的話是裝成 chardev 模式了）</span>
+</pre></div>
+</div>
+</div>
+<p>驅動會自己裝 <code class="docutils literal notranslate"><span class="pre">/etc/udev/rules.d/45-pcan.rules</span></code>，不用手寫。</p>
+</section>
+<section id="can">
+<h3>CAN 介面設定<a class="headerlink" href="#can" title="連結到這個標頭"></a></h3>
+<p>插上 USB-CAN 盒後確認介面有出現：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ip<span class="w"> </span>-br<span class="w"> </span>link<span class="w"> </span>show<span class="w"> </span><span class="nb">type</span><span class="w"> </span>can
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">備註</p>
+<p>AGX 內建的 CAN 是 <code class="docutils literal notranslate"><span class="pre">can0</span></code> / <code class="docutils literal notranslate"><span class="pre">can1</span></code>（沒接東西），
+<strong>PEAK USB-CAN 會是 ``can2`` / ``can3``</strong>。
+換機器前先用上面那行確認編號，再用 <code class="docutils literal notranslate"><span class="pre">left_can:=</span></code> / <code class="docutils literal notranslate"><span class="pre">right_can:=</span></code> 覆蓋。</p>
+</div>
+<p>設定比特率並啟用（左右手各一條，比特率固定 1 Mbps）：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>can2<span class="w"> </span><span class="nb">type</span><span class="w"> </span>can<span class="w"> </span>bitrate<span class="w"> </span><span class="m">1000000</span>
+sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>can2<span class="w"> </span>up
+sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>can3<span class="w"> </span><span class="nb">type</span><span class="w"> </span>can<span class="w"> </span>bitrate<span class="w"> </span><span class="m">1000000</span>
+sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>can3<span class="w"> </span>up
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">備註</p>
+<p>平常不用手動下這幾行 —— SDK 啟動時會自己用 <code class="docutils literal notranslate"><span class="pre">setting.yaml</span></code> 裡的
+<code class="docutils literal notranslate"><span class="pre">PASSWORD</span></code> 去 <code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">ip</span> <span class="pre">link</span> <span class="pre">set</span> <span class="pre">...</span> <span class="pre">up</span></code>。
+但**那段失敗時是靜默的**（例外被吞掉），現象是「手完全不動但沒有任何錯誤訊息」。
+<code class="docutils literal notranslate"><span class="pre">hands.launch.py</span></code> 有加啟動檢查，CAN 沒 UP 會印警告。</p>
+</div>
+</section>
+<section id="python">
+<h3>Python 套件<a class="headerlink" href="#python" title="連結到這個標頭"></a></h3>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>python-can<span class="o">==</span><span class="m">4</span>.6.1
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">備註</p>
+<ul class="simple">
+<li><p>LinkerHand 的 SDK <strong>沒有用 pip 版</strong>，是 vendor 在
+<code class="docutils literal notranslate"><span class="pre">src/linkerhand-ros2-sdk</span></code>。不要去 <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">linker-hand-sdk</span></code>。</p></li>
+<li><p>走 RS485 才需要 <code class="docutils literal notranslate"><span class="pre">pymodbus</span></code>。我們走 CAN，實機上沒裝也完全正常。</p></li>
+<li><p>編譯 SDK <strong>必須加</strong> <code class="docutils literal notranslate"><span class="pre">--symlink-install</span></code>，否則 <code class="docutils literal notranslate"><span class="pre">setting.yaml</span></code>
+與 <code class="docutils literal notranslate"><span class="pre">O6_positions.yaml</span></code> 不會被安裝，程式讀設定時會掛掉。</p></li>
+</ul>
+</div>
+<div class="admonition note">
+<p class="admonition-title">備註</p>
+<p>以上套件清單可能不完整，若執行時出現 <code class="docutils literal notranslate"><span class="pre">ModuleNotFoundError</span></code>，
+請依錯誤訊息補裝對應套件，並回報系統負責人更新本頁。</p>
+</div>
+</section>
 </section>
 </section>
 

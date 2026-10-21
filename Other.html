@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>未實驗分類(Other) &mdash; TKU ICLAB ROS2 API 2026.05.26 說明文件</title>
+  <title>未實驗分類(Other) &mdash; TKU ICLAB ROS2 API 2026.10.20 說明文件</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
@@ -14,7 +14,7 @@
   
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=a24187a8"></script>
+      <script src="_static/documentation_options.js?v=e1487e8d"></script>
       <script src="_static/doctools.js?v=9bcbadda"></script>
       <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
       <script src="_static/clipboard.min.js?v=a7894cd8"></script>
@@ -55,6 +55,7 @@
 <li class="toctree-l1"><a class="reference internal" href="Motion.html">馬達控制 (Motion Control)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="VisionSensors.html">視覺與感測器數據 (Vision &amp; Sensors)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="ZedCamera.html">ZED 相機功能 (ZED Camera)(大人型)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Hand.html">靈巧手 (LinkerHand O6)(大人型)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="System.html">系統進程與狀態 (System &amp; Process)</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">未實驗分類(Other)</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="#API.API.roll"><code class="docutils literal notranslate"><span class="pre">API.roll</span></code></a></li>
@@ -235,6 +236,11 @@
 <li><p><strong>資料同步</strong>：函式同時更新獨立的 <cite>roll/pitch/yaw</cite> 變數與整合後的 <cite>imu_rpy</cite> 清單。</p></li>
 </ul>
 </div>
+<p>self.imu_quat   # [w, x, y, z]
+self.imu_acc    # [x, y, z]  g
+self.imu_gyr    # [x, y, z]  deg/s
+self.imu_mag    # [x, y, z]  uT
+self.imu_temp   # 度C</p>
 </dd></dl>
 
 <dl class="py method">

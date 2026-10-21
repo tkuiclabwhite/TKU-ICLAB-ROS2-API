@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>索引 &mdash; TKU ICLAB ROS2 API 2026.05.26 說明文件</title>
+  <title>索引 &mdash; TKU ICLAB ROS2 API 2026.10.20 說明文件</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
@@ -13,7 +13,7 @@
   
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=a24187a8"></script>
+      <script src="_static/documentation_options.js?v=e1487e8d"></script>
       <script src="_static/doctools.js?v=9bcbadda"></script>
       <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
       <script src="_static/clipboard.min.js?v=a7894cd8"></script>
@@ -52,6 +52,7 @@
 <li class="toctree-l1"><a class="reference internal" href="Motion.html">馬達控制 (Motion Control)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="VisionSensors.html">視覺與感測器數據 (Vision &amp; Sensors)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="ZedCamera.html">ZED 相機功能 (ZED Camera)(大人型)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Hand.html">靈巧手 (LinkerHand O6)(大人型)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="System.html">系統進程與狀態 (System &amp; Process)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Other.html">未實驗分類(Other)</a></li>
 </ul>
@@ -116,6 +117,7 @@
  | <a href="#D"><strong>D</strong></a>
  | <a href="#F"><strong>F</strong></a>
  | <a href="#G"><strong>G</strong></a>
+ | <a href="#H"><strong>H</strong></a>
  | <a href="#I"><strong>I</strong></a>
  | <a href="#L"><strong>L</strong></a>
  | <a href="#N"><strong>N</strong></a>
@@ -270,6 +272,50 @@
   </ul></td>
 </tr></table>
 
+<h2 id="H">H</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="Hand.html#API_adult.API.hand_grip_active">hand_grip_active (API 的屬性)</a>
+</li>
+      <li><a href="Hand.html#API_adult.API.hand_grip_reason">hand_grip_reason (API 的屬性)</a>
+</li>
+      <li><a href="Hand.html#API_adult.API.hand_mass">hand_mass (API 的屬性)</a>
+</li>
+      <li><a href="Hand.html#API_adult.API.hand_mode">hand_mode (API 的屬性)</a>
+</li>
+      <li><a href="Hand.html#API_adult.API.hand_online">hand_online (API 的屬性)</a>
+</li>
+      <li><a href="Hand.html#API_adult.API.hand_play_active">hand_play_active (API 的屬性)</a>
+</li>
+      <li><a href="Hand.html#API_adult.API.hand_position">hand_position (API 的屬性)</a>
+</li>
+      <li><a href="Hand.html#API_adult.API.hand_presets">hand_presets (API 的屬性)</a>
+</li>
+      <li><a href="Hand.html#API_adult.API.hand_strategy">hand_strategy (API 的屬性)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="Hand.html#API_adult.API.hand_target">hand_target (API 的屬性)</a>
+</li>
+      <li><a href="Hand.html#API_adult.API.hand_temperature">hand_temperature (API 的屬性)</a>
+</li>
+      <li><a href="Hand.html#API_adult.API.hand_touch_hold">hand_touch_hold (API 的屬性)</a>
+</li>
+      <li><a href="Hand.html#API_adult.API.handGrip">handGrip() (API 的方法)</a>
+</li>
+      <li><a href="Hand.html#API_adult.API.handPlay">handPlay() (API 的方法)</a>
+</li>
+      <li><a href="Hand.html#API_adult.API.handPlayStop">handPlayStop() (API 的方法)</a>
+</li>
+      <li><a href="Hand.html#API_adult.API.handPreset">handPreset() (API 的方法)</a>
+</li>
+      <li><a href="Hand.html#API_adult.API.handStop">handStop() (API 的方法)</a>
+</li>
+      <li><a href="Hand.html#API_adult.API.handTouch">handTouch() (API 的方法)</a>
+</li>
+  </ul></td>
+</tr></table>
+
 <h2 id="I">I</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
@@ -397,14 +443,18 @@
 </li>
       <li><a href="Walking.html#API.API.sendContinuousValue">sendContinuousValue() (API 的方法)</a>
 </li>
+      <li><a href="Hand.html#API_adult.API.sendHandMotor">sendHandMotor() (API 的方法)</a>
+</li>
+      <li><a href="Hand.html#API_adult.API.sendHandSector">sendHandSector() (API 的方法)</a>
+</li>
       <li><a href="Motion.html#API.API.sendHeadMotor">sendHeadMotor() (API 的方法)</a>
 </li>
       <li><a href="Walking.html#API.API.sendLCWalkParameter">sendLCWalkParameter() (API 的方法)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="ZedCamera.html#API_adult.API.sendOdomReset">sendOdomReset() (API 的方法)</a>
 </li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="VisionSensors.html#API.API.sendSensorReset">sendSensorReset() (API 的方法)</a>
 </li>
       <li><a href="Motion.html#API.API.sendSingleMotor">sendSingleMotor() (API 的方法)</a>
@@ -412,6 +462,12 @@
       <li><a href="Other.html#API.API.sendWalkParameter">sendWalkParameter() (API 的方法)</a>
 </li>
       <li><a href="ZedCamera.html#API_adult.API.sendZedSensorReset">sendZedSensorReset() (API 的方法)</a>
+</li>
+      <li><a href="Hand.html#API_adult.API.setHand">setHand() (API 的方法)</a>
+</li>
+      <li><a href="Hand.html#API_adult.API.setHandSpeed">setHandSpeed() (API 的方法)</a>
+</li>
+      <li><a href="Hand.html#API_adult.API.setHandTorque">setHandTorque() (API 的方法)</a>
 </li>
       <li><a href="VisionSensors.html#API.API.setZoomIn">setZoomIn() (API 的方法)</a>
 </li>

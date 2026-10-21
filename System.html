@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>系統進程與狀態 (System &amp; Process) &mdash; TKU ICLAB ROS2 API 2026.05.26 說明文件</title>
+  <title>系統進程與狀態 (System &amp; Process) &mdash; TKU ICLAB ROS2 API 2026.10.20 說明文件</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
@@ -14,7 +14,7 @@
   
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=a24187a8"></script>
+      <script src="_static/documentation_options.js?v=e1487e8d"></script>
       <script src="_static/doctools.js?v=9bcbadda"></script>
       <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
       <script src="_static/clipboard.min.js?v=a7894cd8"></script>
@@ -24,7 +24,7 @@
     <link rel="index" title="索引" href="genindex.html" />
     <link rel="search" title="搜尋" href="search.html" />
     <link rel="next" title="未實驗分類(Other)" href="Other.html" />
-    <link rel="prev" title="ZED 相機功能 (ZED Camera)(大人型)" href="ZedCamera.html" /> 
+    <link rel="prev" title="靈巧手 (LinkerHand O6)(大人型)" href="Hand.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -55,6 +55,7 @@
 <li class="toctree-l1"><a class="reference internal" href="Motion.html">馬達控制 (Motion Control)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="VisionSensors.html">視覺與感測器數據 (Vision &amp; Sensors)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="ZedCamera.html">ZED 相機功能 (ZED Camera)(大人型)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Hand.html">靈巧手 (LinkerHand O6)(大人型)</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">系統進程與狀態 (System &amp; Process)</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="#API.API.__init__"><code class="docutils literal notranslate"><span class="pre">API.__init__()</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="#API.API._dio_callback"><code class="docutils literal notranslate"><span class="pre">API._dio_callback()</span></code></a></li>
@@ -134,7 +135,33 @@
 <dl class="py method">
 <dt class="sig sig-object py" id="API.API.__init__">
 <span class="sig-prename descclassname"><span class="pre">API.</span></span><span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">node_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'API'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#API.API.__init__" title="連結到這個定義"></a></dt>
-<dd></dd></dl>
+<dd><p>Create a Node.</p>
+<dl class="field-list simple">
+<dt class="field-odd">參數<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>node_name</strong> -- A name to give to this node. Validated by <code class="xref py py-func docutils literal notranslate"><span class="pre">validate_node_name()</span></code>.</p></li>
+<li><p><strong>context</strong> -- The context to be associated with, or <code class="docutils literal notranslate"><span class="pre">None</span></code> for the default global
+context.</p></li>
+<li><p><strong>cli_args</strong> -- A list of strings of command line args to be used only by this node.
+These arguments are used to extract remappings used by the node and other ROS specific
+settings, as well as user defined non-ROS arguments.</p></li>
+<li><p><strong>namespace</strong> -- The namespace to which relative topic and service names will be prefixed.
+Validated by <code class="xref py py-func docutils literal notranslate"><span class="pre">validate_namespace()</span></code>.</p></li>
+<li><p><strong>use_global_arguments</strong> -- <code class="docutils literal notranslate"><span class="pre">False</span></code> if the node should ignore process-wide command line
+args.</p></li>
+<li><p><strong>enable_rosout</strong> -- <code class="docutils literal notranslate"><span class="pre">False</span></code> if the node should ignore rosout logging.</p></li>
+<li><p><strong>start_parameter_services</strong> -- <code class="docutils literal notranslate"><span class="pre">False</span></code> if the node should not create parameter
+services.</p></li>
+<li><p><strong>parameter_overrides</strong> -- A list of overrides for initial values for parameters declared
+on the node.</p></li>
+<li><p><strong>allow_undeclared_parameters</strong> -- True if undeclared parameters are allowed.
+This flag affects the behavior of parameter-related operations.</p></li>
+<li><p><strong>automatically_declare_parameters_from_overrides</strong> -- If True, the &quot;parameter overrides&quot;
+will be used to implicitly declare parameters on the node during creation.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="API.API._dio_callback">
@@ -415,7 +442,7 @@ _selected_strategy (str): 根據模式編號映射後的策略代號。</p>
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="ZedCamera.html" class="btn btn-neutral float-left" title="ZED 相機功能 (ZED Camera)(大人型)" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="Hand.html" class="btn btn-neutral float-left" title="靈巧手 (LinkerHand O6)(大人型)" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
         <a href="Other.html" class="btn btn-neutral float-right" title="未實驗分類(Other)" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
