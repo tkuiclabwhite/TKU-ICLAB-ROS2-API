@@ -89,7 +89,7 @@
 <li class="toctree-l3"><a class="reference internal" href="#image-right-image">右側影像 (大人型)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#image-temperature">相機溫度 (大人型)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#topic-hz">Topic Hz 指令面板 (大人型)</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#image-draw-clear">清除繪圖 (大人型)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#clear-draw">清除繪圖（Clear Draw）</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#distance-select">Distance Select (大人型)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#image-depth-params">深度參數設定 (大人型)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#savedistance">SaveDistance (大人型)</a></li>
@@ -136,11 +136,13 @@
 <li class="toctree-l3"><a class="reference internal" href="#walking-direction">方向控制</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#walking-params">步態參數</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#continuous-step">Continuous Step（平地連續步態）</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#id32">上下板 / 障礙步態</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id31">上下板 / 障礙步態</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="#save">Save</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#send">Send</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#send-gait">Send Gait</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#send-posture">站姿調整與 Send Posture</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#latency">LATENCY 延遲面板</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="#minidrc">miniDRC</a><ul>
@@ -150,7 +152,7 @@
 <li class="toctree-l3"><a class="reference internal" href="#motion">執行指定 Motion</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="#id34">其他界面</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id33">其他界面</a></li>
 </ul>
 </li>
 </ul>
@@ -678,7 +680,13 @@
 </section>
 <section id="image-head-torque">
 <span id="id7"></span><h3>頭部馬達扭力<a class="headerlink" href="#image-head-torque" title="連結到這個標頭"></a></h3>
-<p>切換頭部馬達（水平/垂直軸）的扭力開關。</p>
+<p>切換頭部馬達的扭力開關：小人型是水平、垂直兩顆（ID 22、23），
+大人型多一顆 Roll，共三顆（ID 28、29、30）。</p>
+<div class="admonition note">
+<p class="admonition-title">備註</p>
+<p>按鈕顯示的是馬達<strong>當下實際的扭力狀態</strong>（由 driver 讀回）。
+重開 launch 後若馬達沒斷電，扭力會維持原本的狀態，不會一律變成洩力。</p>
+</div>
 </section>
 <section id="image-save-camera">
 <span id="id8"></span><h3>儲存相機參數<a class="headerlink" href="#image-save-camera" title="連結到這個標頭"></a></h3>
@@ -686,7 +694,10 @@
 </section>
 <section id="image-head-motor">
 <span id="id9"></span><h3>頭部馬達控制<a class="headerlink" href="#image-head-motor" title="連結到這個標頭"></a></h3>
-<p>滑桿控制頭部相機的水平（Horizontal）與垂直（Vertical）方向。最小值與最大值為走線物理限制，非馬達刻度極限。</p>
+<p>滑桿控制頭部相機的水平（Horizontal）與垂直（Vertical）方向，大人型另有側傾（Roll）。
+最小值與最大值為走線物理限制，非馬達刻度極限。</p>
+<p><strong>Head 2048</strong> 按鈕：頭部馬達全部回到 2048（中心），滑桿也會跟著歸位
+（小人型兩顆、大人型三顆，速度固定 50）。</p>
 <div class="sphinx-tabs docutils container">
 <div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-6-6-0" aria-selected="true" class="sphinx-tabs-tab" id="tab-6-6-0" name="6-0" role="tab" tabindex="0">小人型 (KID)</button><button aria-controls="panel-6-6-1" aria-selected="false" class="sphinx-tabs-tab" id="tab-6-6-1" name="6-1" role="tab" tabindex="-1">大人型 (ADULT)</button></div><div aria-labelledby="tab-6-6-0" class="sphinx-tabs-panel" id="panel-6-6-0" name="6-0" role="tabpanel" tabindex="0"><table class="docutils align-default">
 <thead>
@@ -749,11 +760,23 @@
 <tr class="row-even"><td><p>Vertical Position</p></td>
 <td><p>垂直刻度</p></td>
 <td><p>2048（中心）</p></td>
-<td><p>1023</p></td>
-<td><p>2548</p></td>
+<td><p>850</p></td>
+<td><p>2400</p></td>
 </tr>
 <tr class="row-odd"><td><p>Vertical Speed</p></td>
 <td><p>垂直轉速</p></td>
+<td><p>1</p></td>
+<td><p>1</p></td>
+<td><p>200</p></td>
+</tr>
+<tr class="row-even"><td><p>Roll Position</p></td>
+<td><p>側傾刻度（ID 30）</p></td>
+<td><p>2048（中心）</p></td>
+<td><p>1024</p></td>
+<td><p>3072</p></td>
+</tr>
+<tr class="row-odd"><td><p>Roll Speed</p></td>
+<td><p>側傾轉速</p></td>
 <td><p>1</p></td>
 <td><p>1</p></td>
 <td><p>200</p></td>
@@ -993,13 +1016,11 @@ ros2<span class="w"> </span>topic<span class="w"> </span>hz<span class="w"> </sp
 </div>
 <p>點輸入框會全選，按 <strong>Copy</strong> 直接複製。</p>
 </section>
-<section id="image-draw-clear">
-<span id="id15"></span><h3>清除繪圖 (大人型)<a class="headerlink" href="#image-draw-clear" title="連結到這個標頭"></a></h3>
-<div class="admonition note">
-<p class="admonition-title">備註</p>
-<p>本功能為 <strong>大人型專用</strong>。</p>
-</div>
-<p>清除影像上由策略畫上去的所有線條與框</p>
+<section id="clear-draw">
+<span id="image-draw-clear"></span><h3>清除繪圖（Clear Draw）<a class="headerlink" href="#clear-draw" title="連結到這個標頭"></a></h3>
+<p>清除影像上由策略畫上去的所有線條與框（小人型、大人型都有）。</p>
+<p>影像節點是依 <code class="docutils literal notranslate"><span class="pre">cnt</span></code> 累積繪圖的，策略停掉後圖形會一直留在畫面上，
+切換策略也**不會**自動清除。策略裡可呼叫 <code class="xref py py-meth docutils literal notranslate"><span class="pre">API.clearDrawImage()</span></code> 做同樣的事。</p>
 </section>
 <section id="distance-select">
 <span id="image-distance-select"></span><h3>Distance Select (大人型)<a class="headerlink" href="#distance-select" title="連結到這個標頭"></a></h3>
@@ -1011,7 +1032,7 @@ ros2<span class="w"> </span>topic<span class="w"> </span>hz<span class="w"> </sp
 架構與色模的 <a class="reference internal" href="#image-color-labels"><span class="std std-ref">Color Select</span></a> 相同，只是維度從顏色換成距離。</p>
 </section>
 <section id="image-depth-params">
-<span id="id16"></span><h3>深度參數設定 (大人型)<a class="headerlink" href="#image-depth-params" title="連結到這個標頭"></a></h3>
+<span id="id15"></span><h3>深度參數設定 (大人型)<a class="headerlink" href="#image-depth-params" title="連結到這個標頭"></a></h3>
 <div class="admonition note">
 <p class="admonition-title">備註</p>
 <p>本功能為 <strong>大人型專用</strong>。</p>
@@ -1061,7 +1082,7 @@ ros2<span class="w"> </span>topic<span class="w"> </span>hz<span class="w"> </sp
 <p>依目前的設定重新建立深度模型。建立期間按鈕會變灰，完成後才恢復。</p>
 </section>
 <section id="image-depth-build-table">
-<span id="id17"></span><h3>Build table（深度）(大人型)<a class="headerlink" href="#image-depth-build-table" title="連結到這個標頭"></a></h3>
+<span id="id16"></span><h3>Build table（深度）(大人型)<a class="headerlink" href="#image-depth-build-table" title="連結到這個標頭"></a></h3>
 <div class="admonition note">
 <p class="admonition-title">備註</p>
 <p>本功能為 <strong>大人型專用</strong>。</p>
@@ -1088,7 +1109,7 @@ ros2<span class="w"> </span>topic<span class="w"> </span>hz<span class="w"> </sp
 </table>
 </section>
 <section id="image-overlap-build-table">
-<span id="id18"></span><h3>Build table（疊合）(大人型)<a class="headerlink" href="#image-overlap-build-table" title="連結到這個標頭"></a></h3>
+<span id="id17"></span><h3>Build table（疊合）(大人型)<a class="headerlink" href="#image-overlap-build-table" title="連結到這個標頭"></a></h3>
 <div class="admonition note">
 <p class="admonition-title">備註</p>
 <p>本功能為 <strong>大人型專用</strong>。</p>
@@ -1151,7 +1172,7 @@ ros2<span class="w"> </span>topic<span class="w"> </span>hz<span class="w"> </sp
 <p>依目前的設定重新建立疊合模型。建立期間按鈕會變灰，完成後才恢復。</p>
 </section>
 <section id="image-right-view">
-<span id="id19"></span><h3>檢視切換 (大人型)<a class="headerlink" href="#image-right-view" title="連結到這個標頭"></a></h3>
+<span id="id18"></span><h3>檢視切換 (大人型)<a class="headerlink" href="#image-right-view" title="連結到這個標頭"></a></h3>
 <div class="admonition note">
 <p class="admonition-title">備註</p>
 <p>本功能為 <strong>大人型專用</strong>。小人型只有色模一種檢視。</p>
@@ -1543,7 +1564,7 @@ ros2<span class="w"> </span>topic<span class="w"> </span>hz<span class="w"> </sp
 </ul>
 </section>
 <section id="motion-data-tables">
-<span id="id20"></span><h3>動作資料表格（分頁）<a class="headerlink" href="#motion-data-tables" title="連結到這個標頭"></a></h3>
+<span id="id19"></span><h3>動作資料表格（分頁）<a class="headerlink" href="#motion-data-tables" title="連結到這個標頭"></a></h3>
 <p>以 Radio button 切換五種資料檢視，各檢視共用同一組 ID：</p>
 <table class="docutils align-default">
 <thead>
@@ -1579,7 +1600,7 @@ ros2<span class="w"> </span>topic<span class="w"> </span>hz<span class="w"> </sp
 <p><code class="docutils literal notranslate"><span class="pre">Move</span> <span class="pre">Up</span></code> / <code class="docutils literal notranslate"><span class="pre">Move</span> <span class="pre">Down</span></code> 搭配 ID 輸入框，將指定 ID 的列在目前表格中向上或向下移動一格，調整ID的顯示順序。</p>
 </section>
 <section id="motion-torque-all">
-<span id="id21"></span><h3>總扭力開關<a class="headerlink" href="#motion-torque-all" title="連結到這個標頭"></a></h3>
+<span id="id20"></span><h3>總扭力開關<a class="headerlink" href="#motion-torque-all" title="連結到這個標頭"></a></h3>
 <p><code class="docutils literal notranslate"><span class="pre">扭力關閉</span></code> / <code class="docutils literal notranslate"><span class="pre">扭力已開啟</span></code> 切換按鈕：</p>
 <ul class="simple">
 <li><p>向所有馬達發送扭力開/關封包。</p></li>
@@ -1591,7 +1612,7 @@ ros2<span class="w"> </span>topic<span class="w"> </span>hz<span class="w"> </sp
 </div>
 </section>
 <section id="motion-robot-visual">
-<span id="id22"></span><h3>馬達圖示控制<a class="headerlink" href="#motion-robot-visual" title="連結到這個標頭"></a></h3>
+<span id="id21"></span><h3>馬達圖示控制<a class="headerlink" href="#motion-robot-visual" title="連結到這個標頭"></a></h3>
 <p>機器人正面圖示，各馬達編號按鈕疊加在對應關節位置，點擊可切換單顆馬達扭力。
 按鈕綠色代表扭力 ON，紅色代表扭力 OFF。</p>
 <div class="admonition note">
@@ -1651,7 +1672,7 @@ ros2<span class="w"> </span>topic<span class="w"> </span>hz<span class="w"> </sp
 <td><p>22–27</p></td>
 </tr>
 <tr class="row-odd"><td><p>頭部</p></td>
-<td><p>28–29</p></td>
+<td><p>28–30</p></td>
 </tr>
 </tbody>
 </table>
@@ -1667,7 +1688,7 @@ ros2<span class="w"> </span>topic<span class="w"> </span>hz<span class="w"> </sp
 欄位，輸入後可分別送出換算指令，避免直接混用刻度導致問題。</p>
 </section>
 <section id="motion-part-torque">
-<span id="id23"></span><h3>各部位扭力開關<a class="headerlink" href="#motion-part-torque" title="連結到這個標頭"></a></h3>
+<span id="id22"></span><h3>各部位扭力開關<a class="headerlink" href="#motion-part-torque" title="連結到這個標頭"></a></h3>
 <p>依部位批次切換扭力的群組按鈕：<code class="docutils literal notranslate"><span class="pre">left_hand</span></code>、<code class="docutils literal notranslate"><span class="pre">right_hand</span></code>、<code class="docutils literal notranslate"><span class="pre">waist</span></code>、<code class="docutils literal notranslate"><span class="pre">left_leg</span></code>、<code class="docutils literal notranslate"><span class="pre">right_leg</span></code>。</p>
 <ul class="simple">
 <li><p>點擊 → 該部位所有馬達 <strong>洩力（OFF）</strong>，方便手動調整關節角度。</p></li>
@@ -1676,7 +1697,7 @@ ros2<span class="w"> </span>topic<span class="w"> </span>hz<span class="w"> </sp
 </ul>
 </section>
 <section id="motion-single-torque">
-<span id="id24"></span><h3>單顆扭力控制<a class="headerlink" href="#motion-single-torque" title="連結到這個標頭"></a></h3>
+<span id="id23"></span><h3>單顆扭力控制<a class="headerlink" href="#motion-single-torque" title="連結到這個標頭"></a></h3>
 <p>輸入馬達 ID，點擊 <code class="docutils literal notranslate"><span class="pre">開啟</span> <span class="pre">(ON)</span></code> 或 <code class="docutils literal notranslate"><span class="pre">關閉</span> <span class="pre">(OFF)</span></code> 控制單顆馬達扭力，
 同步更新 <a class="reference internal" href="#motion-robot-visual"><span class="std std-ref">馬達圖示控制</span></a> 圖示狀態。</p>
 <div class="sphinx-tabs docutils container">
@@ -1685,7 +1706,7 @@ ros2<span class="w"> </span>topic<span class="w"> </span>hz<span class="w"> </sp
 </div></div>
 </section>
 <section id="motion-motor-detail">
-<span id="id25"></span><h3>即時馬達刻度顯示<a class="headerlink" href="#motion-motor-detail" title="連結到這個標頭"></a></h3>
+<span id="id24"></span><h3>即時馬達刻度顯示<a class="headerlink" href="#motion-motor-detail" title="連結到這個標頭"></a></h3>
 <p>訂閱 <code class="docutils literal notranslate"><span class="pre">/joint_states</span></code> topic，即時顯示所有馬達目前的絕對刻度。
 可用於確認機器人目前姿勢，配合 <a class="reference internal" href="#motion-create-id"><span class="std std-ref">創建新 ID（複製全部馬達刻度）</span></a> 擷取當前姿勢。</p>
 <div class="sphinx-tabs docutils container">
@@ -1694,7 +1715,7 @@ ros2<span class="w"> </span>topic<span class="w"> </span>hz<span class="w"> </sp
 </div></div>
 </section>
 <section id="motion-create-id">
-<span id="id26"></span><h3>創建新 ID（複製全部馬達刻度）<a class="headerlink" href="#motion-create-id" title="連結到這個標頭"></a></h3>
+<span id="id25"></span><h3>創建新 ID（複製全部馬達刻度）<a class="headerlink" href="#motion-create-id" title="連結到這個標頭"></a></h3>
 <p><code class="docutils literal notranslate"><span class="pre">Copy</span> <span class="pre">To</span> <span class="pre">Absolute</span></code> 按鈕：</p>
 <ol class="arabic simple">
 <li><p>自動切換至 AbsolutePosition 檢視。</p></li>
@@ -1704,7 +1725,7 @@ ros2<span class="w"> </span>topic<span class="w"> </span>hz<span class="w"> </sp
 <p>用於快速將機器人目前姿勢記錄為一個 Absolute 動作。</p>
 </section>
 <section id="motion-copy-motor">
-<span id="id27"></span><h3>複製指定馬達至指定 ID<a class="headerlink" href="#motion-copy-motor" title="連結到這個標頭"></a></h3>
+<span id="id26"></span><h3>複製指定馬達至指定 ID<a class="headerlink" href="#motion-copy-motor" title="連結到這個標頭"></a></h3>
 <p><code class="docutils literal notranslate"><span class="pre">Copy</span> <span class="pre">Selected</span> <span class="pre">→</span></code> 按鈕展開選擇面板：</p>
 <ol class="arabic simple">
 <li><p>勾選要複製的馬達（可按部位群組全選/全不選）。</p></li>
@@ -1726,47 +1747,55 @@ ros2<span class="w"> </span>topic<span class="w"> </span>hz<span class="w"> </sp
 
  <!-- 現在策略顯示(各網頁共用) -->
  <a class="area-overlay" href="#strategy"
-   style="top:9%;left:0.5%;width:7.5%;height:13%;color:#ffcc00"></a>
+   style="top:15.5%;left:0.5%;width:7.5%;height:8.5%;color:#ffcc00"></a>
 
  <!-- Address(各網頁共用) -->
  <a class="area-overlay" href="#shared-address"
-   style="top:28.25%;left:44%;width:12%;height:5%;color:#ffcc00"></a>
+   style="top:31.25%;left:44%;width:12%;height:3.25%;color:#ffcc00"></a>
 
  <!-- IMU -->
  <a class="area-overlay" href="#walking-imu"
-   style="top:35%;left:27.25%;width:11%;height:53%;color:#ffcc00"></a>
+   style="top:37.5%;left:27.25%;width:10.75%;height:52.5%;color:#ffcc00"></a>
 
  <!-- Walking Mode 調整 -->
  <a class="area-overlay" href="#walking-mode"
-   style="top:35%;left:38.5%;width:21.25%;height:8.5%;color:#ffcc00"></a>
+   style="top:37.75%;left:38.5%;width:21%;height:4.75%;color:#ffcc00"></a>
 
  <!-- 步長調整 -->
  <a class="area-overlay" href="#walking-step-size"
-   style="top:43%;left:38.5%;width:21.25%;height:12.5%;color:#ffcc00"></a>
+   style="top:42.5%;left:38.5%;width:21%;height:12.5%;color:#ffcc00"></a>
 
  <!-- Load -->
  <a class="area-overlay" href="#walking-load"
-   style="top:55%;left:38.5%;width:10.625%;height:6.25%;color:#ffcc00"></a>
+   style="top:55.25%;left:41.75%;width:7%;height:4.25%;color:#ffcc00"></a>
 
  <!-- Generate -->
  <a class="area-overlay" href="#walking-generate"
-   style="top:55%;left:49.125%;width:10.625%;height:6.25%;color:#ffcc00"></a>
+   style="top:55.25%;left:49.1%;width:7%;height:4.25%;color:#ffcc00"></a>
 
  <!-- 方向控制 -->
  <a class="area-overlay" href="#walking-direction"
-   style="top:61%;left:38.5%;width:21.25%;height:14.25%;color:#ffcc00"></a>
+   style="top:59.75%;left:41.75%;width:14.25%;height:13.5%;color:#ffcc00"></a>
 
  <!-- 步態參數 -->
  <a class="area-overlay" href="#walking-params"
-   style="top:35%;left:60%;width:18.5%;height:25.5%;color:#ffcc00"></a>
+   style="top:37.75%;left:60%;width:18.5%;height:17.25%;color:#ffcc00"></a>
 
  <!-- Save -->
  <a class="area-overlay" href="#walking-save"
-   style="top:60.25%;left:60%;width:9.2%;height:6%;color:#ffcc00"></a>
+   style="top:55.4%;left:64.85%;width:4.3%;height:4.3%;color:#ffcc00"></a>
 
- <!-- Send -->
+ <!-- Send Gait -->
  <a class="area-overlay" href="#walking-send"
-   style="top:60.25%;left:69.25%;width:9.2%;height:6%;color:#ffcc00"></a>
+   style="top:55.4%;left:69.2%;width:4.3%;height:4.3%;color:#ffcc00"></a>
+
+ <!-- 站姿 + Send Posture -->
+ <a class="area-overlay" href="#walking-posture"
+   style="top:59.5%;left:61.5%;width:15.25%;height:10.75%;color:#ffcc00"></a>
+
+ <!-- LATENCY 延遲面板 -->
+ <a class="area-overlay" href="#walking-latency"
+   style="top:94.75%;left:82%;width:17.25%;height:3.75%;color:#ffcc00"></a>
 
 </div></div><div aria-labelledby="tab-13-13-1" class="sphinx-tabs-panel" hidden="true" id="panel-13-13-1" name="13-1" role="tabpanel" tabindex="0"><div class="iface-map-wrap">
   <img src="_static/screenshots/Walking_adult.png" alt="Walking 介面截圖（大人型）">
@@ -1919,7 +1948,7 @@ ZED 那一組是獨立的 topic，主要拿來交叉比對 ——
 </ul>
 </section>
 <section id="walking-mode">
-<span id="id28"></span><h3>Walking Mode 調整<a class="headerlink" href="#walking-mode" title="連結到這個標頭"></a></h3>
+<span id="id27"></span><h3>Walking Mode 調整<a class="headerlink" href="#walking-mode" title="連結到這個標頭"></a></h3>
 <p>選擇步態模式的單選按鈕。切換模式後會自動呼叫 <a class="reference internal" href="#load">Load</a> 重新載入對應參數。</p>
 <div class="admonition important">
 <p class="admonition-title">重要</p>
@@ -1953,6 +1982,7 @@ ZED 那一組是獨立的 topic，主要拿來交叉比對 ——
 </tr>
 </tbody>
 </table>
+<p><code class="docutils literal notranslate"><span class="pre">LC_up</span></code> / <code class="docutils literal notranslate"><span class="pre">LC_down</span></code> <strong>只有目前策略是 lc 時才會顯示</strong>，其他策略只看得到 <code class="docutils literal notranslate"><span class="pre">Continuous</span></code>。</p>
 </div><div aria-labelledby="tab-15-15-1" class="sphinx-tabs-panel" hidden="true" id="panel-15-15-1" name="15-1" role="tabpanel" tabindex="0"><table class="docutils align-default">
 <colgroup>
 <col style="width: 26.0%" />
@@ -1984,10 +2014,11 @@ ZED 那一組是獨立的 topic，主要拿來交叉比對 ——
 </tr>
 </tbody>
 </table>
+<p><code class="docutils literal notranslate"><span class="pre">SR_up</span></code> / <code class="docutils literal notranslate"><span class="pre">SR_down</span></code> / <code class="docutils literal notranslate"><span class="pre">SR_Continuous</span></code> <strong>只有目前策略是 sr 時才會顯示</strong>，其他策略只看得到 <code class="docutils literal notranslate"><span class="pre">Continuous</span></code>。</p>
 </div></div>
 </section>
 <section id="walking-step-size">
-<span id="id29"></span><h3>步長調整<a class="headerlink" href="#walking-step-size" title="連結到這個標頭"></a></h3>
+<span id="id28"></span><h3>步長調整<a class="headerlink" href="#walking-step-size" title="連結到這個標頭"></a></h3>
 <p>輸入步態方向向量，數值單位為整數（內部以 1/100 cm 換算）。</p>
 <table class="docutils align-default">
 <thead>
@@ -2029,7 +2060,7 @@ ZED 那一組是獨立的 topic，主要拿來交叉比對 ——
 </ul>
 </section>
 <section id="walking-direction">
-<span id="id30"></span><h3>方向控制<a class="headerlink" href="#walking-direction" title="連結到這個標頭"></a></h3>
+<span id="id29"></span><h3>方向控制<a class="headerlink" href="#walking-direction" title="連結到這個標頭"></a></h3>
 <p>六個方向按鈕，每次點擊使對應值增減一個步長，並於連續模式下即時更新。</p>
 <table class="docutils align-default">
 <thead>
@@ -2071,12 +2102,17 @@ ZED 那一組是獨立的 topic，主要拿來交叉比對 ——
 </table>
 </section>
 <section id="walking-params">
-<span id="id31"></span><h3>步態參數<a class="headerlink" href="#walking-params" title="連結到這個標頭"></a></h3>
-<p>參數面板依選取的 <a class="reference internal" href="#id28">Walking Mode 調整</a> 顯示不同欄位組。</p>
+<span id="id30"></span><h3>步態參數<a class="headerlink" href="#walking-params" title="連結到這個標頭"></a></h3>
+<p>參數面板依選取的 <a class="reference internal" href="#id27">Walking Mode 調整</a> 顯示不同欄位組。</p>
 <div class="admonition important">
 <p class="admonition-title">重要</p>
-<p><strong>兩台的欄位組成不同</strong>，而且差異方向相反 ——
-平地那組大人型多兩個，上下板／障礙那組反而是小人型多三個。</p>
+<p><code class="docutils literal notranslate"><span class="pre">width_size</span></code> / <code class="docutils literal notranslate"><span class="pre">STAND_HEIGHT</span></code> <strong>是「相對 stand 的調整量」，不是絕對值。</strong></p>
+<ul class="simple">
+<li><p>stand = Motion 網頁調好的基礎站姿（執行過站姿磁區後會重新抓）。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">width_size</span></code>：+ 往外開，- 往內縮（cm）；<code class="docutils literal notranslate"><span class="pre">STAND_HEIGHT</span></code>：+ 站高，- 蹲低（cm）。</p></li>
+<li><p><strong>兩個都填 0 = 維持 stand</strong>。欄位名稱旁的 <code class="docutils literal notranslate"><span class="pre">(±)</span></code> 就是這個意思。</p></li>
+<li><p>這兩個欄位改用 <a class="reference internal" href="#walking-posture"><span class="std std-ref">站姿調整與 Send Posture</span></a> 的 <strong>Send Posture</strong> 送出，不跟步態參數一起送。</p></li>
+</ul>
 </div>
 <section id="continuous-step">
 <h4>Continuous Step（平地連續步態）<a class="headerlink" href="#continuous-step" title="連結到這個標頭"></a></h4>
@@ -2101,9 +2137,9 @@ ZED 那一組是獨立的 topic，主要拿來交叉比對 ——
 <td><p>✓</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">width_size</span></code></p></td>
-<td><p>腳寬 / 步寬（cm）</p></td>
-<td><p>✓</p></td>
-<td><p>✓</p></td>
+<td><p>腳寬調整量（cm，相對 stand），在 <a class="reference internal" href="#walking-posture"><span class="std std-ref">站姿調整與 Send Posture</span></a> 區</p></td>
+<td><p>✓（±）</p></td>
+<td><p>✓（±）</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">period_t</span></code></p></td>
 <td><p>步態週期（以 20 為一單位），越小踏步越快</p></td>
@@ -2121,13 +2157,13 @@ ZED 那一組是獨立的 topic，主要拿來交叉比對 ——
 <td><p>✓</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">STAND_HEIGHT</span></code></p></td>
-<td><p>站姿高度（cm）</p></td>
-<td><p>✓</p></td>
-<td><p>✓</p></td>
+<td><p>站姿高度調整量（cm，相對 stand），在 <a class="reference internal" href="#walking-posture"><span class="std std-ref">站姿調整與 Send Posture</span></a> 區</p></td>
+<td><p>✓（±）</p></td>
+<td><p>✓（±）</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">COM_HEIGHT</span></code></p></td>
 <td><p>質心高度（cm）</p></td>
-<td><p>✓</p></td>
+<td><p>✗（固定 29.5）</p></td>
 <td><p>✓</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">hip_roll</span></code></p></td>
@@ -2143,16 +2179,19 @@ ZED 那一組是獨立的 topic，主要拿來交叉比對 ——
 </tbody>
 </table>
 <div class="sphinx-tabs docutils container">
-<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-16-16-0" aria-selected="true" class="sphinx-tabs-tab" id="tab-16-16-0" name="16-0" role="tab" tabindex="0">小人型 (KID)</button><button aria-controls="panel-16-16-1" aria-selected="false" class="sphinx-tabs-tab" id="tab-16-16-1" name="16-1" role="tab" tabindex="-1">大人型 (ADULT)</button></div><div aria-labelledby="tab-16-16-0" class="sphinx-tabs-panel" id="panel-16-16-0" name="16-0" role="tabpanel" tabindex="0"><p>預設值：<code class="docutils literal notranslate"><span class="pre">com_height</span></code> = 29.5 cm、<code class="docutils literal notranslate"><span class="pre">stand_height</span></code> = 23.5 cm、
-<code class="docutils literal notranslate"><span class="pre">period_t</span></code> = 360、<code class="docutils literal notranslate"><span class="pre">lift_height</span></code> = 2.5 cm。</p>
-</div><div aria-labelledby="tab-16-16-1" class="sphinx-tabs-panel" hidden="true" id="panel-16-16-1" name="16-1" role="tabpanel" tabindex="0"><p>預設值：<code class="docutils literal notranslate"><span class="pre">com_height</span></code> = 40 cm、<code class="docutils literal notranslate"><span class="pre">stand_height</span></code> = 50 cm、
-<code class="docutils literal notranslate"><span class="pre">period_t</span></code> = 420、<code class="docutils literal notranslate"><span class="pre">lift_height</span></code> = 5 cm。</p>
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-16-16-0" aria-selected="true" class="sphinx-tabs-tab" id="tab-16-16-0" name="16-0" role="tab" tabindex="0">小人型 (KID)</button><button aria-controls="panel-16-16-1" aria-selected="false" class="sphinx-tabs-tab" id="tab-16-16-1" name="16-1" role="tab" tabindex="-1">大人型 (ADULT)</button></div><div aria-labelledby="tab-16-16-0" class="sphinx-tabs-panel" id="panel-16-16-0" name="16-0" role="tabpanel" tabindex="0"><p>預設值：<code class="docutils literal notranslate"><span class="pre">period_t</span></code> = 360、<code class="docutils literal notranslate"><span class="pre">lift_height</span></code> = 2.5 cm、
+<code class="docutils literal notranslate"><span class="pre">width_size</span></code> = 0、<code class="docutils literal notranslate"><span class="pre">STAND_HEIGHT</span></code> = 0（= 維持 stand）。</p>
+<p><code class="docutils literal notranslate"><span class="pre">COM_HEIGHT</span></code> 欄位已拿掉，Send Gait 固定送 29.5 cm。</p>
+<p><code class="docutils literal notranslate"><span class="pre">period_t</span></code> 必須是 20 的倍數（控制週期 20 ms）。不是的話按 Send Gait 會跳出提示，
+告訴你實際會以哪個值執行。</p>
+</div><div aria-labelledby="tab-16-16-1" class="sphinx-tabs-panel" hidden="true" id="panel-16-16-1" name="16-1" role="tabpanel" tabindex="0"><p>預設值：<code class="docutils literal notranslate"><span class="pre">com_height</span></code> = 40 cm、<code class="docutils literal notranslate"><span class="pre">period_t</span></code> = 420、<code class="docutils literal notranslate"><span class="pre">lift_height</span></code> = 5 cm、
+<code class="docutils literal notranslate"><span class="pre">width_size</span></code> = 0、<code class="docutils literal notranslate"><span class="pre">STAND_HEIGHT</span></code> = 0（= 維持 stand）。</p>
 <p>多出來的 <code class="docutils literal notranslate"><span class="pre">hip_roll</span></code> / <code class="docutils literal notranslate"><span class="pre">ankle_roll</span></code> 是**平地步態也能調的 roll 補償**；
 小人型只有在上下板那一組才有這兩個欄位。</p>
 </div></div>
 </section>
-<section id="id32">
-<h4>上下板 / 障礙步態<a class="headerlink" href="#id32" title="連結到這個標頭"></a></h4>
+<section id="id31">
+<h4>上下板 / 障礙步態<a class="headerlink" href="#id31" title="連結到這個標頭"></a></h4>
 <p>小人型是 <strong>LC_up / LC_down</strong>（上下板），大人型是
 <strong>SR_up / SR_down / SR_Continuous</strong>（斯巴達障礙）。</p>
 <table class="docutils align-default">
@@ -2170,52 +2209,48 @@ ZED 那一組是獨立的 topic，主要拿來交叉比對 ——
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">com_y_swing</span></code> / <code class="docutils literal notranslate"><span class="pre">width_size</span></code> / <code class="docutils literal notranslate"><span class="pre">period_t</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">com_y_swing</span></code> / <code class="docutils literal notranslate"><span class="pre">period_t</span></code></p></td>
 <td><p>同平地</p></td>
 <td><p>✓</p></td>
 <td><p>✓</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">T_DSP</span></code>（欄位 id 為 <code class="docutils literal notranslate"><span class="pre">osc_lockrange</span></code>）</p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">width_size</span></code></p></td>
+<td><p>同平地（± 調整量）</p></td>
+<td><p>✓（±）</p></td>
+<td><p>✓（±）</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">T_DSP</span></code>（欄位 id 為 <code class="docutils literal notranslate"><span class="pre">osc_lockrange</span></code>）</p></td>
 <td><p>雙支撐時間比例</p></td>
 <td><p>✓</p></td>
 <td><p>✓</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Clearance</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Clearance</span></code></p></td>
 <td><p>越障餘裕（cm）</p></td>
 <td><p>✓</p></td>
 <td><p>✓</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Board_High</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Board_High</span></code></p></td>
 <td><p>板 / 障礙物高度（cm）</p></td>
 <td><p>✓</p></td>
 <td><p>✓</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">STAND_HEIGHT</span></code> / <code class="docutils literal notranslate"><span class="pre">COM_HEIGHT</span></code></p></td>
-<td><p>站姿與質心高度</p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">STAND_HEIGHT</span></code></p></td>
+<td><p>站姿高度調整量（±，相對 stand）</p></td>
+<td><p>✓（±）</p></td>
+<td><p>✓（±）</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">COM_HEIGHT</span></code></p></td>
+<td><p>質心高度</p></td>
 <td><p>✓</p></td>
 <td><p>✓</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">base_default_z</span></code></p></td>
-<td><p>基準高度</p></td>
-<td><p><strong>✓</strong></p></td>
-<td><p>✗</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Hip_roll</span></code></p></td>
-<td><p>髖關節 roll 補償</p></td>
-<td><p><strong>✓</strong></p></td>
-<td><p>✗</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Ankle_roll</span></code></p></td>
-<td><p>踝關節 roll 補償</p></td>
-<td><p><strong>✓</strong></p></td>
-<td><p>✗</p></td>
 </tr>
 </tbody>
 </table>
 <div class="admonition note">
 <p class="admonition-title">備註</p>
-<p>大人型的 <code class="docutils literal notranslate"><span class="pre">hip_roll</span></code> / <code class="docutils literal notranslate"><span class="pre">ankle_roll</span></code> 在**平地那一組**，
-障礙這一組反而沒有；小人型剛好相反。改參數前先確認自己在哪一個模式。</p>
+<p>小人型上下板的 <code class="docutils literal notranslate"><span class="pre">base_default_z</span></code> / <code class="docutils literal notranslate"><span class="pre">Hip_roll</span></code> / <code class="docutils literal notranslate"><span class="pre">Ankle_roll</span></code> 欄位已從網頁拿掉，
+Send Gait 會把這三個送 0。
+大人型的 <code class="docutils literal notranslate"><span class="pre">hip_roll</span></code> / <code class="docutils literal notranslate"><span class="pre">ankle_roll</span></code> 在**平地那一組**，障礙這一組沒有。</p>
 </div>
 </section>
 </section>
@@ -2226,14 +2261,38 @@ ZED 那一組是獨立的 topic，主要拿來交叉比對 ——
 <li><p>平地模式：儲存至WalkingParameter.ini。</p></li>
 <li><p>LC 模式：儲存至UpStair.ini/DownStair.ini。</p></li>
 </ul>
+<p>步態參數與站姿調整量（<code class="docutils literal notranslate"><span class="pre">width_size</span></code> / <code class="docutils literal notranslate"><span class="pre">STAND_HEIGHT</span></code>）會一起存。
+Save 只寫檔，不會套用到機器人；要套用請按 Send Gait / Send Posture。</p>
 </section>
-<section id="send">
-<span id="walking-send"></span><h3>Send<a class="headerlink" href="#send" title="連結到這個標頭"></a></h3>
-<p>將畫面上的參數即時套用至行走節點（不寫入檔案），並執行腳寬更變。</p>
+<section id="send-gait">
+<span id="walking-send"></span><h3>Send Gait<a class="headerlink" href="#send-gait" title="連結到這個標頭"></a></h3>
+<p>只送**步態參數**（<code class="docutils literal notranslate"><span class="pre">com_y_swing</span></code>、<code class="docutils literal notranslate"><span class="pre">period_t</span></code>、<code class="docutils literal notranslate"><span class="pre">T_DSP</span></code>、<code class="docutils literal notranslate"><span class="pre">lift_height</span></code>、
+<code class="docutils literal notranslate"><span class="pre">COM_HEIGHT</span></code>，上下板另加 <code class="docutils literal notranslate"><span class="pre">Board_High</span></code>、<code class="docutils literal notranslate"><span class="pre">Clearance</span></code> 等），
+<strong>不會動到站姿</strong>。走路中也可以送，下一步開始生效。</p>
+<p>策略裡的對應函式是 <code class="xref py py-meth docutils literal notranslate"><span class="pre">API.sendGaitParameter()</span></code>。</p>
 <div class="admonition note">
 <p class="admonition-title">備註</p>
-<p>Send 僅更新執行中的節點，不寫入檔案。若要永久保存請改用 <a class="reference internal" href="#save">Save</a>。</p>
+<p>Send 系列只更新執行中的節點，不寫入檔案。若要永久保存請改用 <a class="reference internal" href="#save">Save</a>。</p>
 </div>
+</section>
+<section id="send-posture">
+<span id="walking-posture"></span><h3>站姿調整與 Send Posture<a class="headerlink" href="#send-posture" title="連結到這個標頭"></a></h3>
+<p>只送 <code class="docutils literal notranslate"><span class="pre">width_size</span></code> / <code class="docutils literal notranslate"><span class="pre">STAND_HEIGHT</span></code>（相對 stand 的調整量，見上方 <a class="reference internal" href="#id30">步態參數</a>）。</p>
+<ul class="simple">
+<li><p><strong>機器人停著的時候也會立刻移到新站姿</strong>，送之前確認機器人站穩、周圍淨空。</p></li>
+<li><p>調整後的站高超過腿長或 ≤ 0 時，walking 會拒絕這次的 <code class="docutils literal notranslate"><span class="pre">STAND_HEIGHT</span></code>（終端機印 error），維持原值。</p></li>
+<li><p>腳寬調太窄、兩腳腳底板可能互碰時，終端機會印 warning，但仍會執行。</p></li>
+</ul>
+<p>策略裡的對應函式是 <code class="xref py py-meth docutils literal notranslate"><span class="pre">API.sendPostureParameter()</span></code>。</p>
+</section>
+<section id="latency">
+<span id="walking-latency"></span><h3>LATENCY 延遲面板<a class="headerlink" href="#latency" title="連結到這個標頭"></a></h3>
+<p>固定在畫面右下角，<strong>預設收合</strong>，點標題列展開／收合，每秒更新一次。
+顯示網頁 ↔ driver、walking → driver、driver ↔ 馬達各段的平均與最大延遲，用來判斷動作延遲卡在哪一段。</p>
+<ul class="simple">
+<li><p>「時鐘不一致」：網頁和機器人的時鐘對不上，單程延遲不可信，改看來回（RTT）。</p></li>
+<li><p>「等待 /motor_timing」：driver_node 沒有啟動，或是舊版沒有發延遲資訊。</p></li>
+</ul>
 <hr class="docutils" />
 </section>
 </section>
@@ -2295,7 +2354,7 @@ ZED 那一組是獨立的 topic，主要拿來交叉比對 ——
 <p>點擊後切換右側面板至步態參數調整畫面，功能與 WalkingInterface 的步態參數區塊相同。</p>
 <div class="admonition seealso">
 <p class="admonition-title">也參考</p>
-<p><a class="reference internal" href="#walking-params"><span class="std std-ref">步態參數</span></a>、<a class="reference internal" href="#walking-load"><span class="std std-ref">Load</span></a>、<a class="reference internal" href="#walking-send"><span class="std std-ref">Send</span></a></p>
+<p><a class="reference internal" href="#walking-params"><span class="std std-ref">步態參數</span></a>、<a class="reference internal" href="#walking-load"><span class="std std-ref">Load</span></a>、<a class="reference internal" href="#walking-send"><span class="std std-ref">Send Gait</span></a></p>
 </div>
 </section>
 <section id="camera-setup">
@@ -2307,7 +2366,7 @@ ZED 那一組是獨立的 topic，主要拿來交叉比對 ——
 </div>
 </section>
 <section id="minidrc-panel">
-<span id="id33"></span><h3>切換面板（三種狀態）<a class="headerlink" href="#minidrc-panel" title="連結到這個標頭"></a></h3>
+<span id="id32"></span><h3>切換面板（三種狀態）<a class="headerlink" href="#minidrc-panel" title="連結到這個標頭"></a></h3>
 <p>右側面板依點擊按鈕切換三種顯示模式：</p>
 <div class="sphinx-tabs docutils container">
 <div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-17-17-0" aria-selected="true" class="sphinx-tabs-tab" id="tab-17-17-0" name="17-0" role="tab" tabindex="0">① 預設（頭部位置按鈕）</button><button aria-controls="panel-17-17-1" aria-selected="false" class="sphinx-tabs-tab" id="tab-17-17-1" name="17-1" role="tab" tabindex="-1">② Camera Setup</button><button aria-controls="panel-17-17-2" aria-selected="false" class="sphinx-tabs-tab" id="tab-17-17-2" name="17-2" role="tab" tabindex="-1">③ Walking Setup</button></div><div aria-labelledby="tab-17-17-0" class="sphinx-tabs-panel" id="panel-17-17-0" name="17-0" role="tabpanel" tabindex="0"><p>點擊按鈕將兩顆頭部馬達轉至指定預設刻度</p>
@@ -2317,7 +2376,7 @@ ZED 那一組是獨立的 topic，主要拿來交叉比對 ——
 <a class="reference internal image-reference" href="_images/miniDRCCamera.png"><img alt="_images/miniDRCCamera.png" src="_images/miniDRCCamera.png" style="width: 100%;" />
 </a>
 </div><div aria-labelledby="tab-17-17-2" class="sphinx-tabs-panel" hidden="true" id="panel-17-17-2" name="17-2" role="tabpanel" tabindex="0"><p>步態參數調整，功能與 WalkingInterface 的步態參數區塊相同。
-<a class="reference internal" href="#walking-params"><span class="std std-ref">步態參數</span></a>、<a class="reference internal" href="#walking-load"><span class="std std-ref">Load</span></a>、<a class="reference internal" href="#walking-send"><span class="std std-ref">Send</span></a> 。</p>
+<a class="reference internal" href="#walking-params"><span class="std std-ref">步態參數</span></a>、<a class="reference internal" href="#walking-load"><span class="std std-ref">Load</span></a>、<a class="reference internal" href="#walking-send"><span class="std std-ref">Send Gait</span></a> 。</p>
 <a class="reference internal image-reference" href="_images/miniDRCWalk.png"><img alt="_images/miniDRCWalk.png" src="_images/miniDRCWalk.png" style="width: 100%;" />
 </a>
 </div></div>
@@ -2380,8 +2439,8 @@ ZED 那一組是獨立的 topic，主要拿來交叉比對 ——
 </section>
 </section>
 <hr class="docutils" />
-<section id="id34">
-<h2>其他界面<a class="headerlink" href="#id34" title="連結到這個標頭"></a></h2>
+<section id="id33">
+<h2>其他界面<a class="headerlink" href="#id33" title="連結到這個標頭"></a></h2>
 <table class="docutils align-default">
 <colgroup>
 <col style="width: 40.0%" />

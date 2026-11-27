@@ -228,8 +228,8 @@
 <tr class="row-odd"><td><p>22–27</p></td>
 <td><p>右腳（其中 22–25 為 H42 Pro）</p></td>
 </tr>
-<tr class="row-even"><td><p>28–29</p></td>
-<td><p>頭部</p></td>
+<tr class="row-even"><td><p>28–30</p></td>
+<td><p>頭部（28 水平、29 垂直、30 Roll）</p></td>
 </tr>
 </tbody>
 </table>
@@ -257,7 +257,7 @@
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Head_Topic</span></code></p></td>
 <td><p>HeadPackage</p></td>
-<td><p>頭部馬達指令（ID 1=水平→28, ID 2=垂直→29）</p></td>
+<td><p>頭部馬達指令（ID 1=水平→28, ID 2=垂直→29, ID 3=Roll→30）</p></td>
 </tr>
 </tbody>
 </table>
@@ -727,14 +727,20 @@ IMU 由 walking package 的 <code class="docutils literal notranslate"><span cla
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">sendHeadMotor(ID,</span> <span class="pre">pos,</span> <span class="pre">speed)</span></code></p></td>
 <td><p>控制頭部馬達（ID 1=水平→22, ID 2=垂直→23）</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">sendLCWalkParameter(...)</span></code></p></td>
-<td><p>發送步態參數（含上下板參數）</p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">sendGaitParameter(...)</span></code></p></td>
+<td><p>發送步態參數（平地／上下板共用，等同網頁 Send Gait）</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_objects(color)</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">sendPostureParameter(width_size,</span> <span class="pre">stand_height)</span></code></p></td>
+<td><p>發送站姿調整量（相對 stand，等同網頁 Send Posture）</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_objects(color)</span></code></p></td>
 <td><p>取得目前偵測到的物體列表</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">drawImageFunction(...)</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">drawImageFunction(...)</span></code></p></td>
 <td><p>在網頁影像上畫圖形</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">clearDrawImage()</span></code></p></td>
+<td><p>清除網頁影像上的所有繪圖</p></td>
 </tr>
 </tbody>
 </table>
@@ -772,13 +778,19 @@ IMU 由 walking package 的 <code class="docutils literal notranslate"><span cla
 <td><p>執行固定動作</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">sendHeadMotor(ID,</span> <span class="pre">pos,</span> <span class="pre">speed)</span></code></p></td>
-<td><p>控制頭部馬達（ID 1=水平→28, ID 2=垂直→29）</p></td>
+<td><p>控制頭部馬達（ID 1=水平→28, ID 2=垂直→29, ID 3=Roll→30）</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">set_head(pan,</span> <span class="pre">tilt)</span></code></p></td>
 <td><p>以比例值（-1.0 ~ 1.0）控制頭部左右與上下</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">sendLCWalkParameter(...)</span></code></p></td>
-<td><p>發送 JSON 格式步態參數</p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">sendGaitParameter(...)</span></code></p></td>
+<td><p>發送步態參數（等同網頁 Send Gait）</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">sendPostureParameter(width_size,</span> <span class="pre">stand_height)</span></code></p></td>
+<td><p>發送站姿參數（等同網頁 Send Posture）</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">clearDrawImage()</span></code></p></td>
+<td><p>清除網頁影像上的所有繪圖</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_objects(color)</span></code></p></td>
 <td><p>取得目前偵測到的物體列表</p></td>

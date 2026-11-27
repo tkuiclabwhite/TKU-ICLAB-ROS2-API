@@ -55,7 +55,8 @@
 <li class="toctree-l2"><a class="reference internal" href="#API.API.sendBodyAutoCmd"><code class="docutils literal notranslate"><span class="pre">API.sendBodyAutoCmd()</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="#API.API.sendbodyAuto"><code class="docutils literal notranslate"><span class="pre">API.sendbodyAuto()</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="#API.API.sendContinuousValue"><code class="docutils literal notranslate"><span class="pre">API.sendContinuousValue()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="#API.API.sendLCWalkParameter"><code class="docutils literal notranslate"><span class="pre">API.sendLCWalkParameter()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#API.API.sendGaitParameter"><code class="docutils literal notranslate"><span class="pre">API.sendGaitParameter()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#API.API.sendPostureParameter"><code class="docutils literal notranslate"><span class="pre">API.sendPostureParameter()</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="Motion.html">馬達控制 (Motion Control)</a></li>
@@ -224,27 +225,26 @@
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="API.API.sendLCWalkParameter">
-<span class="sig-prename descclassname"><span class="pre">API.</span></span><span class="sig-name descname"><span class="pre">sendLCWalkParameter</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">com_y_swing</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">width_size</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">period_t</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">t_dsp</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stand_height</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">23.5</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">com_height</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">29.5</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lift_height</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">board_high</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">clearance</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">3.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hip_roll</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ankle_roll</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#API.API.sendLCWalkParameter" title="連結到這個定義"></a></dt>
-<dd><p>發送步態參數給Walking，此函式包含上下板步態參數。</p>
+<dt class="sig sig-object py" id="API.API.sendGaitParameter">
+<span class="sig-prename descclassname"><span class="pre">API.</span></span><span class="sig-name descname"><span class="pre">sendGaitParameter</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">com_y_swing</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">period_t</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">t_dsp</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lift_height</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">com_height</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">29.5</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">com_y_shift</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">board_high</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">clearance</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hip_roll</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ankle_roll</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#API.API.sendGaitParameter" title="連結到這個定義"></a></dt>
+<dd><p>發送步態參數給 Walking，等同 Walking 網頁的 <strong>Send Gait</strong>。</p>
+<p>只送步態參數，<strong>不會</strong>改變站姿（腳寬、站高）。站姿請用 <a class="reference internal" href="#API.API.sendPostureParameter" title="API.API.sendPostureParameter"><code class="xref py py-meth docutils literal notranslate"><span class="pre">sendPostureParameter()</span></code></a>。
+平地與上下板共用此函式：上下板才需要的參數（board_high、clearance、hip_roll、ankle_roll）
+預設為 None，不給就不送，Walking 維持原值；給了才送出。</p>
 <dl class="field-list simple">
 <dt class="field-odd">參數<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>連續步態</strong> -- <ul>
-<li><p>com_y_swing (float): 起步重心(CoM)的左右補償，正值代表向左，負值代表向右。</p></li>
-<li><p>width_size (float): 雙腳間距（步寬）。</p></li>
-<li><p>period_t (int): 步態週期時間，越小踏步越快，以每20為一單位。</p></li>
-<li><p>t_dsp (float): 雙支時間。</p></li>
-<li><p>lift_height (float, optional): 抬腳高度。預設為 0。</p></li>
-<li><p>stand_height (float, optional): 站立高度。預設為 23.5。</p></li>
-<li><p>com_height (float, optional): 質心高度。預設為 29.5。</p></li>
-</ul>
-</p></li>
-<li><p><strong>上下板步態</strong> (<em>包含除lift_height以外的連續步態參數</em>) -- <ul>
-<li><p>board_high (float, optional): 木板的高度。預設為 0。</p></li>
-<li><p>clearance (float, optional): 抬腳時的地面淨空高度。預設為 3。</p></li>
-<li><p>hip_roll (float, optional): 髖部側傾補償角度。預設為 0。</p></li>
-<li><p>ankle_roll (float, optional): 踝部側傾補償角度。預設為 0。</p></li>
+<li><p><strong>com_y_swing</strong> (<em>float</em>) -- 起步重心 (CoM) 的左右補償，正值向左，負值向右。</p></li>
+<li><p><strong>period_t</strong> (<em>int</em>) -- 步態週期 (ms)，越小踏步越快。應為 20 的倍數，否則會被四捨五入到 20 的倍數。</p></li>
+<li><p><strong>t_dsp</strong> (<em>float</em>) -- 雙支撐時間比例。</p></li>
+<li><p><strong>lift_height</strong> (<em>float</em><em>, </em><em>optional</em>) -- 抬腳高度 (cm)。預設 0。上下板時由 clearance 決定跨越高度。</p></li>
+<li><p><strong>com_height</strong> (<em>float</em><em>, </em><em>optional</em>) -- 質心高度 (cm)。預設 29.5。</p></li>
+<li><p><strong>com_y_shift</strong> (<em>float</em><em>, </em><em>optional</em>) -- 質心側向偏移 (cm)。預設 None（不送）。</p></li>
+<li><p><strong>None，不送）</strong> (<em>上下板專用（預設</em>) -- <ul>
+<li><p>board_high (float, optional): 木板高度 (cm)。</p></li>
+<li><p>clearance (float, optional): 抬腳時的越障安全餘裕 (cm)。</p></li>
+<li><p>hip_roll (float, optional): 髖部側傾補償角度 (degree)。</p></li>
+<li><p>ankle_roll (float, optional): 踝部側傾補償角度 (degree)。</p></li>
 </ul>
 </p></li>
 </ul>
@@ -256,20 +256,56 @@
 <div class="admonition note">
 <p class="admonition-title">備註</p>
 <ul class="simple">
-<li><p>如在啟動步態前無發送過步態參數，則會使用預設值。請確保在 <strong>開啟步態</strong> 前有使用此函數，或者在Walking網頁界面中 <strong>Send/Load</strong> 步態參數。</p></li>
-<li><p>在上下板步態時clearance會取代lift_height參數的位置</p></li>
+<li><p>如在啟動步態前沒有送過步態參數，Walking 會使用預設值。請在 <strong>開啟步態</strong> 前呼叫此函式，
+或在 Walking 網頁 <strong>Send/Load</strong> 步態參數。</p></li>
+<li><p>送出的參數只會更新有出現的欄位，沒出現的維持 Walking 目前的值。</p></li>
 </ul>
 </div>
 <p class="rubric">範例</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">api</span><span class="o">.</span><span class="n">sendLCWalkParameter</span><span class="p">(</span>
-<span class="gp">... </span><span class="n">com_y_swing</span>  <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="o">-</span><span class="mf">1.5</span><span class="p">),</span>
-<span class="gp">... </span><span class="n">width_size</span>   <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="mf">4.5</span><span class="p">),</span>
-<span class="gp">... </span><span class="n">period_t</span>     <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="mi">320</span><span class="p">),</span>
-<span class="gp">... </span><span class="n">t_dsp</span>        <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="mf">0.1</span><span class="p">),</span>
-<span class="gp">... </span><span class="n">lift_height</span>  <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span>
-<span class="gp">... </span><span class="n">stand_height</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="mf">23.5</span><span class="p">),</span>
-<span class="gp">... </span><span class="n">com_height</span>   <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="mf">29.5</span><span class="p">),</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="c1"># 平地</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">api</span><span class="o">.</span><span class="n">sendGaitParameter</span><span class="p">(</span>
+<span class="gp">... </span>    <span class="n">com_y_swing</span> <span class="o">=</span> <span class="o">-</span><span class="mf">1.5</span><span class="p">,</span>
+<span class="gp">... </span>    <span class="n">period_t</span>    <span class="o">=</span> <span class="mi">300</span><span class="p">,</span>
+<span class="gp">... </span>    <span class="n">t_dsp</span>       <span class="o">=</span> <span class="mf">0.1</span><span class="p">,</span>
+<span class="gp">... </span>    <span class="n">lift_height</span> <span class="o">=</span> <span class="mf">1.5</span><span class="p">,</span>
 <span class="gp">... </span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="c1"># 上板</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">api</span><span class="o">.</span><span class="n">sendGaitParameter</span><span class="p">(</span>
+<span class="gp">... </span>    <span class="n">com_y_swing</span> <span class="o">=</span> <span class="o">-</span><span class="mi">8</span><span class="p">,</span>
+<span class="gp">... </span>    <span class="n">period_t</span>    <span class="o">=</span> <span class="mi">200</span><span class="p">,</span>
+<span class="gp">... </span>    <span class="n">t_dsp</span>       <span class="o">=</span> <span class="mf">0.5</span><span class="p">,</span>
+<span class="gp">... </span>    <span class="n">board_high</span>  <span class="o">=</span> <span class="mi">4</span><span class="p">,</span>
+<span class="gp">... </span>    <span class="n">clearance</span>   <span class="o">=</span> <span class="mi">6</span><span class="p">,</span>
+<span class="gp">... </span>    <span class="n">hip_roll</span>    <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
+<span class="gp">... </span>    <span class="n">ankle_roll</span>  <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
+<span class="gp">... </span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="API.API.sendPostureParameter">
+<span class="sig-prename descclassname"><span class="pre">API.</span></span><span class="sig-name descname"><span class="pre">sendPostureParameter</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">width_size</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stand_height</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#API.API.sendPostureParameter" title="連結到這個定義"></a></dt>
+<dd><p>發送站姿參數給 Walking，等同 Walking 網頁的 <strong>Send Posture</strong>。</p>
+<p>兩個值都是「相對調好的 stand 的調整量」(cm)，不是絕對值：0 = 維持 stand。
+機器人停著時也會<strong>立刻</strong>移到新站姿。</p>
+<dl class="field-list simple">
+<dt class="field-odd">參數<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>width_size</strong> (<em>float</em><em>, </em><em>optional</em>) -- 腳寬調整量 (cm)。+ 往外開，- 往內縮。預設 0。</p></li>
+<li><p><strong>stand_height</strong> (<em>float</em><em>, </em><em>optional</em>) -- 站高調整量 (cm)。+ 站高，- 蹲低。預設 0。
+調整後高度超出腿長或 &lt;= 0 時，Walking 會拒絕並維持原值（log 會印 error）。</p></li>
+</ul>
+</dd>
+<dt class="field-even">回傳<span class="colon">:</span></dt>
+<dd class="field-even"><p>None</p>
+</dd>
+</dl>
+<p class="rubric">範例</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="c1"># 回到 stand</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">api</span><span class="o">.</span><span class="n">sendPostureParameter</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="c1"># 兩腳再往外開 1 cm、蹲低 2 cm</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">api</span><span class="o">.</span><span class="n">sendPostureParameter</span><span class="p">(</span><span class="n">width_size</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">stand_height</span><span class="o">=-</span><span class="mf">2.0</span><span class="p">)</span>
 </pre></div>
 </div>
 </dd></dl>

@@ -152,15 +152,40 @@
 <dt class="sig sig-object py" id="API.API.sendHeadMotor">
 <span class="sig-prename descclassname"><span class="pre">API.</span></span><span class="sig-name descname"><span class="pre">sendHeadMotor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ID</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Position</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Speed</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#API.API.sendHeadMotor" title="連結到這個定義"></a></dt>
 <dd><p>發送指令至指定的頭部馬達。</p>
-<p>直接指定頭部馬達 ID、目標位置值與旋轉速度。</p>
+<p>直接指定頭部馬達編號、目標位置值與旋轉速度。
+<code class="docutils literal notranslate"><span class="pre">ID</span></code> 填的是頭部馬達編號，driver 會轉成實際的馬達 ID：</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>ID 參數</p></th>
+<th class="head"><p>軸向</p></th>
+<th class="head"><p>小人型</p></th>
+<th class="head"><p>大人型</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p>水平 (Horizontal)</p></td>
+<td><p>ID 22</p></td>
+<td><p>ID 28</p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p>垂直 (Vertical)</p></td>
+<td><p>ID 23</p></td>
+<td><p>ID 29</p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p>側傾 (Roll)</p></td>
+<td><p>沒有</p></td>
+<td><p>ID 30</p></td>
+</tr>
+</tbody>
+</table>
 <dl class="field-list simple">
 <dt class="field-odd">參數<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>ID</strong> (<em>int</em>) -- 頭部馬達的硬體 ID。
-* 1為水平馬達(Horizontal)
-* 2為垂直馬達(Vertical)</p></li>
+<li><p><strong>ID</strong> (<em>int</em>) -- 頭部馬達編號（1~3），對應見上表。</p></li>
 <li><p><strong>Position</strong> (<em>int</em>) -- 目標絕對刻度。範圍為0~4095。</p></li>
-<li><p><strong>Speed</strong> (<em>int</em>) -- 馬達移動速度。</p></li>
+<li><p><strong>Speed</strong> (<em>int</em>) -- 馬達移動速度。不要給 0（0 代表全速）。</p></li>
 </ul>
 </dd>
 <dt class="field-even">回傳<span class="colon">:</span></dt>
@@ -213,9 +238,11 @@
 
 <div class="sphinx-tabs docutils container">
 <div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-0-0-0" aria-selected="true" class="sphinx-tabs-tab" id="tab-0-0-0" name="0-0" role="tab" tabindex="0">小人型 (KID)</button><button aria-controls="panel-0-0-1" aria-selected="false" class="sphinx-tabs-tab" id="tab-0-0-1" name="0-1" role="tab" tabindex="-1">大人型 (ADULT)</button></div><div aria-labelledby="tab-0-0-0" class="sphinx-tabs-panel" id="panel-0-0-0" name="0-0" role="tabpanel" tabindex="0"><p>body 馬達 ID 範圍：<strong>1~21</strong></p>
-<p>頭部馬達（ID 22 水平、ID 23 垂直）請使用 <code class="docutils literal notranslate"><span class="pre">sendHeadMotor</span></code>。</p>
+<p>頭部馬達（ID 22 水平、ID 23 垂直）請使用 <code class="docutils literal notranslate"><span class="pre">sendHeadMotor</span></code>，
+<code class="docutils literal notranslate"><span class="pre">ID</span></code> 參數填 1（水平）、2（垂直）。</p>
 </div><div aria-labelledby="tab-0-0-1" class="sphinx-tabs-panel" hidden="true" id="panel-0-0-1" name="0-1" role="tabpanel" tabindex="0"><p>body 馬達 ID 範圍：<strong>1~27</strong></p>
-<p>頭部馬達（ID 28 水平、ID 29 垂直）請使用 <code class="docutils literal notranslate"><span class="pre">sendHeadMotor</span></code>。</p>
+<p>頭部馬達（ID 28 水平、ID 29 垂直、ID 30 側傾 Roll）請使用 <code class="docutils literal notranslate"><span class="pre">sendHeadMotor</span></code>，
+<code class="docutils literal notranslate"><span class="pre">ID</span></code> 參數填 1（水平）、2（垂直）、3（Roll）。</p>
 </div></div>
 <dl class="py method">
 <dt class="sig sig-object py" id="API.API.SingleAbsolutePosition">

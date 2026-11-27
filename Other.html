@@ -64,7 +64,7 @@
 <li class="toctree-l2"><a class="reference internal" href="#API.API.pose"><code class="docutils literal notranslate"><span class="pre">API.pose</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="#API.API.lm_fps_ema"><code class="docutils literal notranslate"><span class="pre">API.lm_fps_ema</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="#API.API.label_matrix_stamp"><code class="docutils literal notranslate"><span class="pre">API.label_matrix_stamp</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="#API.API.sendWalkParameter"><code class="docutils literal notranslate"><span class="pre">API.sendWalkParameter()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#API.API.set_head"><code class="docutils literal notranslate"><span class="pre">API.set_head()</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="#API.API._clamp"><code class="docutils literal notranslate"><span class="pre">API._clamp()</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="#API.API.imu"><code class="docutils literal notranslate"><span class="pre">API.imu()</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="#API.API.Yolo_Zed"><code class="docutils literal notranslate"><span class="pre">API.Yolo_Zed()</span></code></a></li>
@@ -164,25 +164,31 @@
 <dd></dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="API.API.sendWalkParameter">
-<span class="sig-prename descclassname"><span class="pre">API.</span></span><span class="sig-name descname"><span class="pre">sendWalkParameter</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mode</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">com_y_swing</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">width_size</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">period_t</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">t_dsp</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lift_height</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stand_height</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">com_height</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#API.API.sendWalkParameter" title="連結到這個定義"></a></dt>
-<dd><p>發送標準步態參數。</p>
-<p>將基礎的行走參數封裝為 <cite>Parameter</cite> 訊息並發布。此函式主要用於
-一般的平地行走與基本的運動控制。</p>
+<dt class="sig sig-object py" id="API.API.set_head">
+<span class="sig-prename descclassname"><span class="pre">API.</span></span><span class="sig-name descname"><span class="pre">set_head</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pan</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tilt</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">speed</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#API.API.set_head" title="連結到這個定義"></a></dt>
+<dd><p>控制機器人頭部的左右 (Pan) 與上下 (Tilt) 角度。</p>
+<p>將輸入的比例值 (-1.0 ~ 1.0) 映射為硬體馬達的實際位置值，並發布至頭部控制主題。
+此函式會自動限制輸入範圍以保護馬達硬體。</p>
 <dl class="field-list simple">
 <dt class="field-odd">參數<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>mode</strong> (<em>int</em>) -- 步態模式。</p></li>
-<li><p><strong>com_y_swing</strong> (<em>float</em>) -- 重心 (CoM) 的左右擺幅。</p></li>
-<li><p><strong>width_size</strong> (<em>float</em>) -- 雙腳間距（步寬）。</p></li>
-<li><p><strong>period_t</strong> (<em>int</em>) -- 步態週期時間（單位通常為 ms）。</p></li>
-<li><p><strong>t_dsp</strong> (<em>float</em>) -- 雙支撐相 (Double Support Phase) 時間比例。</p></li>
-<li><p><strong>lift_height</strong> (<em>float</em>) -- 抬腳高度。</p></li>
-<li><p><strong>stand_height</strong> (<em>float</em>) -- 站立高度（從地面到髖部）。</p></li>
-<li><p><strong>com_height</strong> (<em>float</em>) -- 質心高度。</p></li>
+<li><p><strong>pan</strong> (<em>float</em>) -- 左右轉動比例。範圍為 -1.0 (最右) 到 1.0 (最左)。</p></li>
+<li><p><strong>tilt</strong> (<em>float</em>) -- 上下仰俯比例。範圍為 -1.0 (最下) 到 1.0 (最上)。</p></li>
+<li><p><strong>speed</strong> (<em>int</em><em>, </em><em>optional</em>) -- 馬達轉動速度。若未指定，則使用 <cite>HEAD_DEFAULT_SPEED</cite>。</p></li>
 </ul>
 </dd>
+<dt class="field-even">回傳<span class="colon">:</span></dt>
+<dd class="field-even"><p>None</p>
+</dd>
 </dl>
+<div class="admonition note">
+<p class="admonition-title">備註</p>
+<ul class="simple">
+<li><p><strong>線性映射</strong>：計算公式為 <cite>CENTER + (RATIO * RANGE)</cite>。</p></li>
+<li><p><strong>硬體保護</strong>：內部呼叫 <cite>_clamp</cite> 確保輸出位置不會超出 <cite>PAN_RANGE</cite> 或 <cite>TILT_RANGE</cite>。</p></li>
+<li><p><strong>分次發布</strong>：函式會依序發布 Pan 與 Tilt 兩個 <cite>HeadPackage</cite> 訊息。</p></li>
+</ul>
+</div>
 </dd></dl>
 
 <dl class="py method">
